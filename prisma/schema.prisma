@@ -1,0 +1,189 @@
+datasource db {
+  provider = "postgresql"
+}
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["postgresqlExtensions"]
+}
+
+// NextAuth Required Models
+model Account {
+  id                 String  @id @default(cuid())
+  userId             String
+  type               String
+  provider           String
+  providerAccountId  String
+  refresh_token      String?  @db.Text
+  access_token       String?  @db.Text
+  expires_at         Int?
+  token_type         String?
+  scope              String?
+  id_token           String?  @db.Text
+  session_state      String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+model Session {
+  id           String   @id @default(cuid())
+  sessionToken String   @unique
+  userId       String
+  expires      DateTime
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String?   @unique
+  emailVerified DateTime?
+  password      String?
+  image         String?
+  avatar        String?
+  
+  resetOTP       String?
+  resetOTPExpiry DateTime?
+  loginOTP       String?
+  loginOTPExpiry DateTime?
+
+  accounts      Account[]
+  sessions      Session[]
+  
+  // Custom Domain Relations
+  recipes       Recipe[]  @relation("CreatedRecipes")
+  likedRecipes  Recipe[]  @relation("LikedRecipes")
+  batchPlans    BatchPlan[]
+  workspaceMembers WorkspaceMember[]
+
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+}
+
+model VerificationToken {
+  identifier String
+  token      String   @unique
+  expires    DateTime
+
+  @@unique([identifier, token])
+}
+
+// Domain Models
+
+model Workspace {
+  id               String   @id @default(cuid())
+  name             String
+  stripeCustomerId String?  @unique
+  isActive         Boolean  @default(true)
+  
+  members          WorkspaceMember[]
+  recipes          Recipe[]
+  batchPlans       BatchPlan[]
+  subscriptions    Subscription[]
+
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+}
+
+model WorkspaceMember {
+  id          String    @id @default(cuid())
+  workspaceId String
+  userId      String
+  role        String    @default("MEMBER") // OWNER, ADMIN, MEMBER
+  
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  user        User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@unique([workspaceId, userId])
+}
+
+model Subscription {
+  id                   String   @id @default(cuid())
+  workspaceId          String
+  stripeSubscriptionId String   @unique
+  stripePriceId        String
+  status               String   // active, canceled, past_due
+  currentPeriodEnd     DateTime
+  
+  workspace            Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  createdAt            DateTime @default(now())
+  updatedAt            DateTime @updatedAt
+}
+
+model Recipe {
+  id             String   @id @default(cuid())
+  title          String
+  prepTime       Int
+  cookTime       Int
+  servings       Int
+  difficulty     String
+  calories       Int
+  protein        Int
+  carbs          Int
+  fats           Int
+  ingredients    String[]
+  instructions   String[]
+  tags           String[]
+  image          String?
+  likes          Int      @default(0)
+  
+  isPublic       Boolean  @default(false)
+  sourceBatchId  String?  // Optional relation to a batch plan if generated from one
+  
+  userId         String
+  user           User     @relation("CreatedRecipes", fields: [userId], references: [id], onDelete: Cascade)
+  
+  workspaceId    String?
+  workspace      Workspace? @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  likedByUsers   User[]   @relation("LikedRecipes")
+
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([workspaceId, createdAt(sort: Desc)])
+  @@index([isPublic, createdAt(sort: Desc)])
+}
+
+model BatchPlan {
+  id               String   @id @default(cuid())
+  batch_title      String
+  total_prep_time  String
+  
+  // Storing complex nested JSON shapes directly in JSONB
+  build_phase      Json
+  runtime_phase    Json
+  
+  storage_tip      String?
+  ingredients      String[]
+  days             Int
+  cookingLevel     String
+
+  userId           String
+  user             User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  workspaceId      String?
+  workspace        Workspace? @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+
+  createdAt        DateTime @default(now())
+  updatedAt        DateTime @updatedAt
+
+  @@index([userId, createdAt(sort: Desc)])
+  @@index([workspaceId, createdAt(sort: Desc)])
+}
+
+model ShoppingList {
+  id           String   @id @default(cuid())
+  userId       String   @unique
+  items        String[]
+  
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+}
