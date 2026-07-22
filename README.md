@@ -84,5 +84,5 @@ Open [http://localhost:3000](http://localhost:3000) with your browser. Navigate 
 
 <div align="center">
   <br />
-  <p>Built with ❤️ and AI.</p>
+  <p>Built with ❤️ by Aarav.</p>
 </div>
