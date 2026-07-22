@@ -131,9 +131,88 @@ export default function ShoppingListPage() {
       return;
     }
     setExportLoading(true);
-    // ... PDF generation code ...
-    showToast('PDF downloaded successfully!', 'success');
-    setExportLoading(false);
+
+    try {
+      await loadScript('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js');
+      await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+
+      // @ts-ignore
+      const { jsPDF } = window.jspdf;
+      // @ts-ignore
+      const html2canvas = window.html2canvas;
+
+      const tempDiv = document.createElement('div');
+      tempDiv.style.position = 'fixed';
+      tempDiv.style.left = '-9999px';
+      tempDiv.style.top = '0';
+      tempDiv.style.width = '600px';
+      tempDiv.style.background = 'white';
+      tempDiv.style.padding = '0';
+      tempDiv.style.boxSizing = 'border-box';
+
+      tempDiv.innerHTML = `
+        <div style="font-family: Arial, sans-serif; background: white; padding: 40px; border: 4px solid #101827; border-radius: 24px; margin: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+          <div style="text-align: center; margin-bottom: 30px; border-bottom: 2px solid #E5E7EB; padding-bottom: 20px;">
+            <h1 style="font-size: 32px; font-weight: 900; color: #101827; margin: 0;">Zaika AI</h1>
+            <p style="font-size: 14px; color: #FF4545; font-weight: bold; margin: 5px 0 0 0; text-transform: uppercase; letter-spacing: 1px;">Smart Shopping List</p>
+          </div>
+          
+          <div style="margin-bottom: 30px;">
+            <p style="font-size: 14px; color: #6B7280; font-weight: bold; margin: 0 0 10px 0;">Generated on ${new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+            <h3 style="font-size: 18px; font-weight: 800; color: #101827; margin: 0;">🛒 ${items.length} items to purchase</h3>
+          </div>
+
+          <div style="background: #FAFAF7; border: 1px solid #E5E7EB; border-radius: 16px; padding: 20px; margin-bottom: 30px;">
+            ${items.map((item, idx) => `
+              <div style="display: flex; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #E5E7EB; padding-bottom: 8px;">
+                <div style="width: 18px; height: 18px; border: 2px solid #101827; border-radius: 4px; margin-right: 12px; flex-shrink: 0; background: ${checkedItems.has(item) ? '#FF4545' : 'white'};"></div>
+                <div style="font-size: 16px; font-weight: 600; color: #101827; text-decoration: ${checkedItems.has(item) ? 'line-through' : 'none'}; opacity: ${checkedItems.has(item) ? '0.5' : '1'};">${escapeHtml(item)}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div style="text-align: center; color: #9CA3AF; font-size: 11px; font-weight: bold; padding-top: 10px; border-top: 1px dashed #E5E7EB;">
+            Cook Smarter. Eat Happier. &copy; ${new Date().getFullYear()} Zaika AI.
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(tempDiv);
+      await new Promise(r => setTimeout(r, 200));
+
+      const canvas = await html2canvas(tempDiv, {
+        backgroundColor: '#fff',
+        scale: 2,
+        logging: false,
+        useCORS: true,
+        width: 640
+      });
+
+      document.body.removeChild(tempDiv);
+
+      const imgData = canvas.toDataURL('image/png');
+      const imgWidthPx = canvas.width;
+      const imgHeightPx = canvas.height;
+
+      const pdfWidth = 210;
+      const pdfHeight = (imgHeightPx * pdfWidth) / imgWidthPx;
+
+      const doc = new jsPDF({
+        orientation: 'p',
+        unit: 'mm',
+        format: [pdfWidth, pdfHeight]
+      });
+
+      doc.addImage(imgData, 'PNG', 0, 0, pdfWidth, pdfHeight);
+      doc.save(`zaika-shopping-list.pdf`);
+
+      showToast('PDF downloaded successfully!', 'success');
+    } catch (err) {
+      console.error(err);
+      showToast('Failed to generate PDF', 'error');
+    } finally {
+      setExportLoading(false);
+    }
   };
 
   const downloadImage = async () => {
@@ -142,9 +221,82 @@ export default function ShoppingListPage() {
       return;
     }
     setExportLoading(true);
-    // ... Image generation code ...
-    showToast('Image downloaded successfully!', 'success');
-    setExportLoading(false);
+
+    try {
+      await loadScript('https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js');
+      // @ts-ignore
+      const html2canvas = window.html2canvas;
+
+      const tempDiv = document.createElement('div');
+      tempDiv.style.position = 'fixed';
+      tempDiv.style.left = '-9999px';
+      tempDiv.style.top = '0';
+      tempDiv.style.width = '600px';
+      tempDiv.style.background = 'white';
+      tempDiv.style.padding = '0';
+      tempDiv.style.boxSizing = 'border-box';
+
+      tempDiv.innerHTML = `
+        <div style="font-family: Arial, sans-serif; background: white; padding: 40px; border: 4px solid #101827; border-radius: 24px; margin: 20px; box-shadow: 0 10px 30px rgba(0,0,0,0.05);">
+          <div style="text-align: center; margin-bottom: 30px; border-bottom: 2px solid #E5E7EB; padding-bottom: 20px;">
+            <h1 style="font-size: 32px; font-weight: 900; color: #101827; margin: 0;">Zaika AI</h1>
+            <p style="font-size: 14px; color: #FF4545; font-weight: bold; margin: 5px 0 0 0; text-transform: uppercase; letter-spacing: 1px;">Smart Shopping List</p>
+          </div>
+          
+          <div style="margin-bottom: 30px;">
+            <p style="font-size: 14px; color: #6B7280; font-weight: bold; margin: 0 0 10px 0;">Generated on ${new Date().toLocaleDateString('en-IN', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
+            <h3 style="font-size: 18px; font-weight: 800; color: #101827; margin: 0;">🛒 ${items.length} items to purchase</h3>
+          </div>
+
+          <div style="background: #FAFAF7; border: 1px solid #E5E7EB; border-radius: 16px; padding: 20px; margin-bottom: 30px;">
+            ${items.map((item, idx) => `
+              <div style="display: flex; align-items: center; margin-bottom: 12px; border-bottom: 1px solid #E5E7EB; padding-bottom: 8px;">
+                <div style="width: 18px; height: 18px; border: 2px solid #101827; border-radius: 4px; margin-right: 12px; flex-shrink: 0; background: ${checkedItems.has(item) ? '#FF4545' : 'white'};"></div>
+                <div style="font-size: 16px; font-weight: 600; color: #101827; text-decoration: ${checkedItems.has(item) ? 'line-through' : 'none'}; opacity: ${checkedItems.has(item) ? '0.5' : '1'};">${escapeHtml(item)}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div style="text-align: center; color: #9CA3AF; font-size: 11px; font-weight: bold; padding-top: 10px; border-top: 1px dashed #E5E7EB;">
+            Cook Smarter. Eat Happier. &copy; ${new Date().getFullYear()} Zaika AI.
+          </div>
+        </div>
+      `;
+
+      document.body.appendChild(tempDiv);
+      await new Promise(r => setTimeout(r, 200));
+
+      const canvas = await html2canvas(tempDiv, {
+        backgroundColor: '#fff',
+        scale: 2,
+        logging: false,
+        useCORS: true,
+        width: 640
+      });
+
+      document.body.removeChild(tempDiv);
+
+      canvas.toBlob((blob: Blob | null) => {
+        if (!blob) {
+          showToast('Failed to generate image', 'error');
+          return;
+        }
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `zaika-shopping-list.png`;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Image downloaded successfully!', 'success');
+      }, 'image/png');
+    } catch (err) {
+      console.error(err);
+      showToast('Failed to generate image', 'error');
+    } finally {
+      setExportLoading(false);
+    }
   };
 
   const container = {
@@ -182,12 +334,35 @@ export default function ShoppingListPage() {
       />
 
       {/* Header */}
-      <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="pt-8">
-        <div className="flex items-center gap-3 mb-2">
-          <ShoppingCart className="text-zaika-primary" size={32} />
-          <h1 className="text-3xl md:text-5xl font-black text-zaika-navy tracking-tight">Shopping List</h1>
+      <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="pt-8 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+        <div>
+          <div className="flex items-center gap-3 mb-2">
+            <ShoppingCart className="text-zaika-primary" size={32} />
+            <h1 className="text-3xl md:text-5xl font-black text-zaika-navy tracking-tight">Shopping List</h1>
+          </div>
+          <p className="text-xl text-gray-500 font-medium">Never forget an ingredient again.</p>
         </div>
-        <p className="text-xl text-gray-500 font-medium">Never forget an ingredient again.</p>
+
+        {items.length > 0 && (
+          <div className="flex items-center gap-2">
+            <button
+              onClick={downloadPDF}
+              disabled={exportLoading}
+              className="flex items-center gap-2 px-4 py-2.5 bg-white border border-zaika-border rounded-xl text-sm font-bold text-zaika-navy hover:bg-gray-50 transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
+            >
+              <FileText size={16} className="text-red-500" />
+              <span>Export PDF</span>
+            </button>
+            <button
+              onClick={downloadImage}
+              disabled={exportLoading}
+              className="flex items-center gap-2 px-4 py-2.5 bg-white border border-zaika-border rounded-xl text-sm font-bold text-zaika-navy hover:bg-gray-50 transition-colors shadow-sm disabled:opacity-50 cursor-pointer"
+            >
+              <ImageIcon size={16} className="text-blue-500" />
+              <span>Export Image</span>
+            </button>
+          </div>
+        )}
       </motion.div>
 
       <div className="grid lg:grid-cols-3 gap-8">

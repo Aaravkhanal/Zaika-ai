@@ -94,9 +94,9 @@ export default function ZaikaSousChef() {
               instructions: rawJson.instructions,
               macros: {
                 calories: rawJson.cals,
-                protein: Math.floor(Math.random()*30)+15,
-                carbs: Math.floor(Math.random()*50)+20,
-                fats: Math.floor(Math.random()*20)+10
+                protein: Math.floor((rawJson.cals || 500) * 0.04) || 20,
+                carbs: Math.floor((rawJson.cals || 500) * 0.09) || 50,
+                fats: Math.floor((rawJson.cals || 500) * 0.03) || 15
               },
               tip: rawJson.tip,
               createdBy: { name: 'Zaika AI' },
@@ -153,14 +153,17 @@ export default function ZaikaSousChef() {
             initial={{ scale: 0, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
             exit={{ scale: 0, opacity: 0 }}
-            whileHover={{ scale: 1.05 }}
-            whileTap={{ scale: 0.95 }}
+            whileHover={{ scale: 1.08, y: -3 }}
+            whileTap={{ scale: 0.92 }}
+            transition={{ type: 'spring', stiffness: 400, damping: 20 }}
             onClick={() => setIsOpen(true)}
-            className="fixed bottom-6 right-6 z-50 w-16 h-16 bg-zaika-primary text-white rounded-full shadow-lg border-2 border-white flex items-center justify-center group overflow-hidden"
+            aria-label="Open Zaika Sous Chef"
+            className="fixed bottom-6 right-6 z-50 w-15 h-15 md:w-16 md:h-16 bg-zaika-primary text-white rounded-full shadow-xl shadow-zaika-primary/40 border border-white/20 flex items-center justify-center group overflow-hidden"
+            style={{ width: 60, height: 60 }}
           >
-            <Utensils size={28} className="relative z-10 group-hover:scale-110 transition-transform duration-300" />
-            {/* Pulsing background effect */}
-            <div className="absolute inset-0 bg-white opacity-0 group-hover:opacity-20 transition-opacity duration-300"></div>
+            <Utensils size={26} className="relative z-10 transition-transform duration-200 group-hover:rotate-12" />
+            {/* Radial highlight overlay */}
+            <div className="absolute inset-0 bg-gradient-to-br from-white/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-full" />
           </motion.button>
         )}
       </AnimatePresence>

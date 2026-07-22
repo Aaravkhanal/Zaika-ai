@@ -1,27 +1,38 @@
 import nodemailer from 'nodemailer';
 
 // Helper to create transporter ensures Env Vars are loaded at runtime
-const createTransporter = () => {
-  const user = process.env.EMAIL_USER;
-  const pass = process.env.EMAIL_PASSWORD;
+const getMailConfig = () => {
+  const host = process.env.EMAIL_SERVER_HOST || process.env.EMAIL_HOST || 'smtp.gmail.com';
+  const port = parseInt(process.env.EMAIL_SERVER_PORT || process.env.EMAIL_PORT || '587');
+  const user = process.env.EMAIL_SERVER_USER || process.env.EMAIL_USER;
+  const pass = process.env.EMAIL_SERVER_PASSWORD || process.env.EMAIL_PASSWORD;
+  const fromName = process.env.EMAIL_FROM_NAME || 'Zaika AI';
+  const fromEmail = process.env.EMAIL_FROM || user || 'noreply@zaika-ai.com';
 
   if (!user || !pass) {
-    throw new Error('❌ Missing EMAIL_USER or EMAIL_PASSWORD in environment variables');
+    throw new Error('❌ Missing email user credentials (EMAIL_SERVER_USER / EMAIL_USER) in environment variables');
   }
 
+  return { host, port, user, pass, fromName, fromEmail };
+};
+
+const createTransporter = () => {
+  const config = getMailConfig();
+
   return nodemailer.createTransport({
-    host: 'smtp.gmail.com',
-    port: 587,
-    secure: false, // true for 465, false for other ports
+    host: config.host,
+    port: config.port,
+    secure: config.port === 465,
     auth: {
-      user,
-      pass,
+      user: config.user,
+      pass: config.pass,
     },
     tls: {
-      rejectUnauthorized: false // Helps with some local dev self-signed cert issues
+      rejectUnauthorized: false
     }
   });
 };
+
 
 export async function sendPasswordResetOTP(email: string, otp: string, userName: string) {
   try {
@@ -33,9 +44,8 @@ export async function sendPasswordResetOTP(email: string, otp: string, userName:
     await transporter.verify();
     console.log('✅ SMTP connection verified');
 
-    // SPAM FIX: The 'from' address must match the authenticated user 
-    // or Google will flag it as spoofing.
-    const sender = `"${process.env.EMAIL_FROM_NAME || 'Zaika-ai'}" <${process.env.EMAIL_USER}>`;
+    const config = getMailConfig();
+    const sender = `"${config.fromName}" <${config.fromEmail}>`;
 
     const info = await transporter.sendMail({
       from: sender,
@@ -113,8 +123,8 @@ export async function sendPasswordChangedEmail(email: string, name: string) {
 
     const transporter = createTransporter();
 
-    // SPAM FIX: Match sender
-    const sender = `"${process.env.EMAIL_FROM_NAME || 'Zaika-ai'}" <${process.env.EMAIL_USER}>`;
+    const config = getMailConfig();
+    const sender = `"${config.fromName}" <${config.fromEmail}>`;
 
     await transporter.sendMail({
       from: sender,
@@ -179,7 +189,8 @@ export async function sendLoginOTP(email: string, otp: string, userName: string)
     // Check connection (optional, good for debugging)
     await transporter.verify();
     
-    const sender = `"${process.env.EMAIL_FROM_NAME || 'Zaika AI'}" <${process.env.EMAIL_USER}>`;
+    const config = getMailConfig();
+    const sender = `"${config.fromName}" <${config.fromEmail}>`;
 
     const info = await transporter.sendMail({
       from: sender,

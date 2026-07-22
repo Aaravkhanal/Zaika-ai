@@ -190,31 +190,31 @@ export default function OrderItemModal({ item, isOpen, onClose, onOrderSuccess }
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
       {/* Backdrop */}
       <div 
-        className="absolute inset-0 bg-black bg-opacity-70"
+        className="absolute inset-0 bg-black bg-opacity-60 backdrop-blur-sm"
         onClick={onClose}
       ></div>
 
       {/* Modal */}
-      <div className="relative bg-white border-4 border-black shadow-brutal-lg max-w-md w-full max-h-[90vh] overflow-y-auto">
+      <div className="relative bg-white border border-zaika-border rounded-3xl shadow-xl max-w-md w-full max-h-[90vh] overflow-y-auto overflow-hidden">
         {/* Header */}
-        <div className="bg-zaika-ai-yellow border-b-4 border-black p-6 sticky top-0 z-10">
+        <div className="bg-white border-b border-zaika-border p-6 sticky top-0 z-10">
           <div className="flex items-start justify-between">
             <div className="flex-1">
-              <h2 className="text-2xl font-black text-black mb-2">ORDER THIS ITEM</h2>
-              <p className="text-black font-bold text-lg">&quot;{item}&quot;</p>
+              <h2 className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-1">Order This Item</h2>
+              <p className="text-zaika-navy font-black text-xl leading-tight">&quot;{item}&quot;</p>
             </div>
             <button
               onClick={onClose}
-              className="p-2 bg-black text-white hover:bg-gray-800 transition-colors ml-4"
+              className="p-2 text-gray-400 hover:text-zaika-navy hover:bg-gray-50 rounded-xl transition-colors cursor-pointer"
             >
-              <X size={24} />
+              <X size={20} />
             </button>
           </div>
         </div>
 
         {/* Services List */}
         <div className="p-6">
-          <p className="text-sm text-gray-600 mb-4 font-bold">
+          <p className="text-sm text-gray-500 mb-4 font-semibold">
             Select a quick-commerce app to search and order this item:
           </p>
 
@@ -223,46 +223,36 @@ export default function OrderItemModal({ item, isOpen, onClose, onOrderSuccess }
               <button
                 key={service.id}
                 onClick={() => handleServiceClick(service.id, service.name)}
-                className="w-full p-4 border-2 border-black hover:shadow-brutal hover:translate-x-1 hover:translate-y-1 transition-all flex items-center justify-between group"
-                style={{ 
-                  backgroundColor: service.bgColor,
-                  borderColor: service.color 
-                }}
+                className="w-full p-4 bg-white border border-zaika-border rounded-2xl hover:border-gray-300 hover:shadow-md transition-all flex items-center justify-between group cursor-pointer"
               >
                 <div className="flex items-center gap-4">
-                  {/* Conditionally Render Image or Emoji */}
-                  <div className="w-12 h-12 flex items-center justify-center bg-white border-black rounded-lg overflow-hidden shrink-0">
-                    {isImageIcon(service.icon) ? (
-                        /* eslint-disable-next-line @next/next/no-img-element */
-                        <img 
-                            src={service.icon} 
-                            alt={service.name} 
-                            className="w-full h-full object-cover" 
-                        />
-                    ) : (
-                        <span className="text-3xl leading-none">{service.icon}</span>
-                    )}
+                  {/* Brand Color Initials Icon */}
+                  <div 
+                    className="w-12 h-12 flex items-center justify-center rounded-xl text-white font-black text-xl shrink-0 shadow-sm transition-transform group-hover:scale-105"
+                    style={{ backgroundColor: service.color }}
+                  >
+                    {service.name.charAt(0)}
                   </div>
 
                   <div className="text-left">
-                    <div className="font-black text-black text-lg leading-tight">{service.name}</div>
-                    <div className="text-xs text-gray-600 font-medium">{service.description}</div>
+                    <div className="font-bold text-zaika-navy text-base group-hover:text-zaika-primary transition-colors">{service.name}</div>
+                    <div className="text-xs text-gray-500 font-medium">{service.description}</div>
                   </div>
                 </div>
                 
-                <div className="flex items-center gap-2">
-                  <ExternalLink size={18} className="text-gray-500" />
-                  <ChevronRight size={24} className="text-black group-hover:translate-x-1 transition-transform" />
+                <div className="flex items-center gap-2 text-gray-400 group-hover:text-zaika-navy transition-colors">
+                  <ExternalLink size={16} />
+                  <ChevronRight size={18} className="group-hover:translate-x-0.5 transition-transform" />
                 </div>
               </button>
             ))}
           </div>
 
           {/* Info Box */}
-          <div className="mt-6 p-4 bg-gray-100 border-2 border-gray-300">
-            <p className="text-xs text-gray-700 leading-relaxed">
+          <div className="mt-6 p-4 bg-yellow-50 border border-yellow-100 rounded-2xl">
+            <p className="text-xs text-yellow-800 leading-relaxed font-medium">
               <strong>💡 Tip:</strong> The app will open with a search for &quot;{item.replace(/\d+\s*(cup|cups|tbsp|tsp|kg|g|gm|gms|ml|l|ltr|piece|pieces|pcs|oz|lb)/gi, '').trim()}&quot;. 
-              You may need to select the exact product and add it to your cart manually.
+              You can select the exact brand and add it to your cart.
             </p>
           </div>
         </div>

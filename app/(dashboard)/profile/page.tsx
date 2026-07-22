@@ -161,15 +161,15 @@ export default function ProfilePage() {
 
       {/* Header */}
       <motion.div
-        initial={{ opacity: 0, x: -20 }}
-        animate={{ opacity: 1, x: 0 }}
-        className="mb-6 sm:mb-8 bg-black border-4 border-zaika-ai-yellow p-4 sm:p-6"
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="pt-8 mb-8"
       >
-        <h1 className="text-3xl sm:text-4xl font-black flex items-center gap-3 text-white">
-          <User className="text-zaika-ai-yellow" size={32} />
-          MY PROFILE
-        </h1>
-        <p className="text-gray-400 mt-2 text-sm sm:text-base">Manage your account settings and preferences</p>
+        <div className="flex items-center gap-3 mb-2">
+          <User className="text-zaika-primary" size={32} />
+          <h1 className="text-3xl md:text-5xl font-black text-zaika-navy tracking-tight">My Profile</h1>
+        </div>
+        <p className="text-xl text-gray-500 font-medium">Manage your account settings and preferences.</p>
       </motion.div>
 
       <motion.div
@@ -181,11 +181,11 @@ export default function ProfilePage() {
 
         {/* Left — Profile Preview */}
         <motion.div variants={itemAnim} className="lg:col-span-1">
-          <div className="bg-black border-4 border-zaika-ai-yellow p-4 sm:p-6 sticky top-6">
-            <h2 className="text-xl sm:text-2xl font-black mb-6 text-center text-white">PROFILE PREVIEW</h2>
+          <div className="bg-white rounded-3xl shadow-subtle border border-zaika-border p-6 sm:p-8 sticky top-24">
+            <h2 className="text-xl font-bold text-zaika-navy mb-6 text-center">Profile Preview</h2>
 
             <div className="flex flex-col items-center">
-              <div className="w-32 h-32 mb-4 border-4 border-white shadow-brutal-lg flex items-center justify-center bg-white overflow-hidden">
+              <div className="w-32 h-32 mb-6 rounded-full border border-zaika-border shadow-sm flex items-center justify-center bg-gray-50 overflow-hidden relative group">
                 {/* Display Image (Used for both Google Image and DiceBear Avatars) */}
                 {avatarDisplay.type === 'image' && (
                   <img
@@ -198,15 +198,15 @@ export default function ProfilePage() {
 
                 {/* Fallback Initial */}
                 {avatarDisplay.type === 'initial' && (
-                  <span className="text-black font-black text-5xl sm:text-6xl">{avatarDisplay.value}</span>
+                  <span className="text-zaika-navy font-black text-5xl">{avatarDisplay.value}</span>
                 )}
               </div>
 
-              <h3 className="text-xl sm:text-2xl font-black text-zaika-ai-yellow mb-2 text-center break-all">{profile.name}</h3>
-              <p className="text-gray-400 text-sm mb-4 break-all text-center">{profile.email}</p>
+              <h3 className="text-xl font-bold text-zaika-navy mb-1 text-center break-all">{profile.name}</h3>
+              <p className="text-gray-400 text-sm mb-6 break-all text-center font-medium">{profile.email}</p>
 
               {isGoogleUser && (
-                <div className="px-3 py-1 bg-blue-500 text-white text-xs font-bold border-2 border-black">
+                <div className="px-4 py-2 bg-blue-50 text-blue-700 text-xs font-bold border border-blue-100 rounded-full">
                   Google Account
                 </div>
               )}
@@ -218,51 +218,53 @@ export default function ProfilePage() {
         <motion.div variants={itemAnim} className="lg:col-span-2 space-y-6">
 
           {/* Basic Info */}
-          <div className="bg-white border-4 border-black shadow-brutal p-4 sm:p-6 text-black">
-            <h2 className="text-xl sm:text-2xl font-black mb-6 flex items-center gap-2">
-              <User size={24} />
-              BASIC INFORMATION
+          <div className="bg-white rounded-3xl shadow-subtle border border-zaika-border p-6 sm:p-8 text-zaika-navy">
+            <h2 className="text-xl font-bold text-zaika-navy mb-6 flex items-center gap-2">
+              <User className="text-zaika-primary" size={22} />
+              Basic Information
             </h2>
 
             <div className="space-y-4">
 
               <div>
-                <label className="block font-bold mb-2">NAME</label>
+                <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Name</label>
                 <input
                   type="text"
                   value={profile.name}
                   onChange={(e) => setProfile({ ...profile, name: e.target.value })}
-                  className="w-full px-4 py-3 border-2 border-black focus:ring-2 focus:ring-zaika-ai-yellow"
+                  className="w-full px-4 py-3 bg-gray-50 border border-zaika-border rounded-xl focus:outline-none focus:ring-2 focus:ring-zaika-primary/20 focus:border-zaika-primary font-medium text-zaika-navy text-sm"
                 />
               </div>
 
               <div>
-                <label className="block font-bold mb-2">EMAIL</label>
+                <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Email Address</label>
                 <input
                   type="email"
                   value={profile.email}
                   disabled
-                  className="w-full px-4 py-3 border-2 border-gray-400 bg-gray-100 text-gray-600"
+                  className="w-full px-4 py-3 border border-gray-200 bg-gray-100 text-gray-400 rounded-xl font-medium text-sm cursor-not-allowed"
                 />
-                <p className="text-xs text-gray-600 mt-1">Email cannot be changed</p>
+                <p className="text-xs text-gray-400 mt-1.5 font-medium">Email cannot be changed</p>
               </div>
 
-              <ZaikaAiButton
-                onClick={updateProfile}
-                icon={Save}
-                disabled={loading}
-                className="w-full justify-center"
-              >
-                {loading ? 'SAVING...' : 'SAVE CHANGES'}
-              </ZaikaAiButton>
+              <div className="pt-2">
+                <ZaikaAiButton
+                  onClick={updateProfile}
+                  icon={Save}
+                  disabled={loading}
+                  className="w-full justify-center shadow-sm"
+                >
+                  {loading ? 'Saving...' : 'Save Changes'}
+                </ZaikaAiButton>
+              </div>
             </div>
           </div>
 
           {/* Avatar Selection */}
-          <div className="bg-white border-4 border-black shadow-brutal p-4 sm:p-6 text-black">
-            <h2 className="text-xl sm:text-2xl font-black mb-6 flex items-center gap-2">
-              <ImageIcon size={24} />
-              CHOOSE AVATAR
+          <div className="bg-white rounded-3xl shadow-subtle border border-zaika-border p-6 sm:p-8 text-zaika-navy">
+            <h2 className="text-xl font-bold text-zaika-navy mb-6 flex items-center gap-2">
+              <ImageIcon className="text-zaika-primary" size={22} />
+              Choose Avatar
             </h2>
 
             <div className="space-y-6">
@@ -270,18 +272,18 @@ export default function ProfilePage() {
               {/* Google Profile Image Option */}
               {profile.image && (
                 <div>
-                  <p className="font-bold mb-2 text-sm sm:text-base">GOOGLE PROFILE IMAGE</p>
+                  <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Google Profile Image</p>
                   <button
                     onClick={() => setSelectedAvatar('')}
-                    className={`p-1 border-4 transition-all ${selectedAvatar === ''
-                        ? 'border-zaika-ai-yellow bg-zaika-ai-yellow bg-opacity-20'
-                        : 'border-black bg-white hover:border-zaika-ai-yellow'
+                    className={`p-1 border rounded-xl overflow-hidden transition-all hover:scale-105 cursor-pointer ${selectedAvatar === ''
+                        ? 'border-zaika-primary ring-2 ring-zaika-primary/20'
+                        : 'border-zaika-border bg-white hover:border-gray-300 shadow-sm'
                       }`}
                   >
                     <img
                       src={profile.image}
                       alt="Google profile"
-                      className="w-16 h-16 object-cover"
+                      className="w-16 h-16 object-cover rounded-lg"
                       referrerPolicy="no-referrer"
                     />
                   </button>
@@ -290,15 +292,15 @@ export default function ProfilePage() {
 
               {/* Name Initial Option */}
               <div>
-                <p className="font-bold mb-2 text-sm sm:text-base">NAME INITIAL</p>
+                <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Name Initial</p>
                 <button
                   onClick={() => setSelectedAvatar('initial')}
-                  className={`p-1 border-4 transition-all ${selectedAvatar === 'initial'
-                      ? 'border-zaika-ai-yellow bg-zaika-ai-yellow'
-                      : 'border-black bg-white hover:border-zaika-ai-yellow'
+                  className={`p-1 border rounded-xl overflow-hidden transition-all hover:scale-105 cursor-pointer ${selectedAvatar === 'initial'
+                      ? 'border-zaika-primary ring-2 ring-zaika-primary/20 bg-gray-50'
+                      : 'border-zaika-border bg-white hover:border-gray-300 shadow-sm'
                     }`}
                 >
-                  <div className="w-16 h-16 flex items-center justify-center text-3xl sm:text-4xl font-black">
+                  <div className="w-16 h-16 flex items-center justify-center text-3xl font-black text-zaika-navy bg-gray-50 rounded-lg">
                     {profile.name?.[0]?.toUpperCase() || 'C'}
                   </div>
                 </button>
@@ -306,16 +308,16 @@ export default function ProfilePage() {
 
               {/* Illustrated Avatars */}
               <div>
-                <p className="font-bold mb-2 text-sm sm:text-base">ILLUSTRATED AVATARS</p>
+                <p className="text-xs font-bold text-gray-400 uppercase tracking-wider mb-3">Illustrated Avatars</p>
                 {/* Responsive Grid: 4 cols on mobile, 6 on sm, 8 on md */}
                 <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-3">
                   {avatarOptions.map(avatar => (
                     <button
                       key={avatar.id}
                       onClick={() => setSelectedAvatar(avatar.id)}
-                      className={`border-4 transition-all hover:scale-110 aspect-square overflow-hidden bg-gray-50 ${selectedAvatar === avatar.id
-                          ? 'border-zaika-ai-yellow bg-zaika-ai-yellow bg-opacity-10'
-                          : 'border-black bg-white hover:border-zaika-ai-yellow'
+                      className={`border rounded-xl transition-all hover:scale-105 aspect-square overflow-hidden bg-gray-50 cursor-pointer ${selectedAvatar === avatar.id
+                          ? 'border-zaika-primary ring-2 ring-zaika-primary/20'
+                          : 'border-zaika-border bg-white hover:border-gray-300 shadow-sm'
                         }`}
                       title={avatar.label}
                     >
@@ -333,77 +335,79 @@ export default function ProfilePage() {
 
           {/* Change Password */}
           {!isGoogleUser && (
-            <div className="bg-white border-4 border-black shadow-brutal p-4 sm:p-6 text-black">
-              <h2 className="text-xl sm:text-2xl font-black mb-6 flex items-center gap-2">
-                <Lock size={24} />
-                CHANGE PASSWORD
+            <div className="bg-white rounded-3xl shadow-subtle border border-zaika-border p-6 sm:p-8 text-zaika-navy">
+              <h2 className="text-xl font-bold text-zaika-navy mb-6 flex items-center gap-2">
+                <Lock className="text-zaika-primary" size={22} />
+                Change Password
               </h2>
 
               <div className="space-y-4">
                 <div>
-                  <label className="block font-bold mb-2">CURRENT PASSWORD</label>
+                  <label className="block text-xs font-bold text-gray-400 uppercase tracking-wider mb-2">Current Password</label>
                   <input
                     type="password"
                     value={passwordForm.currentPassword}
                     onChange={(e) =>
                       setPasswordForm({ ...passwordForm, currentPassword: e.target.value })
                     }
-                    className="w-full px-4 py-3 border-2 border-black focus:ring-2 focus:ring-zaika-ai-yellow"
+                    className="w-full px-4 py-3 bg-gray-50 border border-zaika-border rounded-xl focus:outline-none focus:ring-2 focus:ring-zaika-primary/20 focus:border-zaika-primary font-medium text-zaika-navy text-sm"
                     placeholder="Enter current password"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold mb-2">NEW PASSWORD</label>
+                  <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">New Password</label>
                   <input
                     type="password"
                     value={passwordForm.newPassword}
                     onChange={(e) =>
                       setPasswordForm({ ...passwordForm, newPassword: e.target.value })
                     }
-                    className="w-full px-4 py-3 border-2 border-black focus:ring-2 focus:ring-zaika-ai-yellow"
+                    className="w-full px-4 py-3 bg-gray-50 border border-zaika-border rounded-xl focus:outline-none focus:ring-2 focus:ring-zaika-primary/20 focus:border-zaika-primary font-medium text-zaika-navy text-sm"
                     placeholder="Min. 6 characters"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-bold mb-2">CONFIRM NEW PASSWORD</label>
+                  <label className="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-2">Confirm New Password</label>
                   <input
                     type="password"
                     value={passwordForm.confirmPassword}
                     onChange={(e) =>
                       setPasswordForm({ ...passwordForm, confirmPassword: e.target.value })
                     }
-                    className="w-full px-4 py-3 border-2 border-black focus:ring-2 focus:ring-zaika-ai-yellow"
+                    className="w-full px-4 py-3 bg-gray-50 border border-zaika-border rounded-xl focus:outline-none focus:ring-2 focus:ring-zaika-primary/20 focus:border-zaika-primary font-medium text-zaika-navy text-sm"
                     placeholder="Re-enter new password"
                   />
                 </div>
 
-                <ZaikaAiButton
-                  onClick={changePassword}
-                  icon={Key}
-                  disabled={
-                    passwordLoading ||
-                    !passwordForm.currentPassword ||
-                    !passwordForm.newPassword
-                  }
-                  className="w-full justify-center"
-                  variant="secondary"
-                >
-                  {passwordLoading ? 'CHANGING...' : 'CHANGE PASSWORD'}
-                </ZaikaAiButton>
+                <div className="pt-2">
+                  <ZaikaAiButton
+                    onClick={changePassword}
+                    icon={Key}
+                    disabled={
+                      passwordLoading ||
+                      !passwordForm.currentPassword ||
+                      !passwordForm.newPassword
+                    }
+                    className="w-full justify-center shadow-sm"
+                    variant="secondary"
+                  >
+                    {passwordLoading ? 'Changing...' : 'Change Password'}
+                  </ZaikaAiButton>
+                </div>
               </div>
             </div>
           )}
 
           {/* Google User Info */}
           {isGoogleUser && (
-            <div className="bg-blue-100 border-4 border-blue-500 p-4 sm:p-6 text-black">
-              <h2 className="text-lg sm:text-xl font-black mb-3 flex items-center gap-2">
-                <Lock size={24} />
-                GOOGLE ACCOUNT
+            <div className="bg-blue-50 border border-blue-100 rounded-3xl p-6 text-blue-800">
+              <h2 className="text-lg font-bold mb-3 flex items-center gap-2">
+                <Lock size={22} className="text-blue-600" />
+                Google Account
               </h2>
-              <p className="text-sm">
+              <p className="text-sm font-medium leading-relaxed">
                 You signed in using Google. Password management is handled by your Google
                 account. You cannot change your password here.
               </p>

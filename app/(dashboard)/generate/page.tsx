@@ -14,8 +14,10 @@ import { useToast } from '@/app/hooks/useToast';
 
 
 interface Recipe {
+  _id?: string;
   title: string;
   time: string;
+  image?: string;
   ingredients: Array<{ item: string; missing: boolean }>;
   instructions: string[];
   macros: {
@@ -36,6 +38,48 @@ export default function GeneratePage() {
   const [recipe, setRecipe] = useState<Recipe | null>(null);
   const [isReading, setIsReading] = useState(false);
   const [voices, setVoices] = useState<SpeechSynthesisVoice[]>([]);
+  const [isSaved, setIsSaved] = useState(false);
+
+  const handleSaveToggle = async () => {
+    if (!recipe) return;
+    try {
+      if (isSaved) {
+        const res = await fetch(`/api/recipes?id=${recipe._id}`, { method: 'DELETE' });
+        if (res.ok) {
+          setIsSaved(false);
+          showToast('Removed from Cookbook', 'info');
+        } else {
+          showToast('Failed to remove recipe', 'error');
+        }
+      } else {
+        const res = await fetch('/api/recipes', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            title: recipe.title,
+            time: recipe.time,
+            ingredients: recipe.ingredients,
+            instructions: recipe.instructions,
+            macros: recipe.macros,
+            tip: recipe.tip,
+            image: recipe.image
+          })
+        });
+        const data = await res.json();
+        if (res.ok) {
+          setIsSaved(true);
+          if (data.recipe) {
+            setRecipe({ ...recipe, _id: data.recipe._id });
+          }
+          showToast('Saved to Cookbook!', 'success');
+        } else {
+          showToast('Failed to save recipe', 'error');
+        }
+      }
+    } catch (error) {
+      showToast('An error occurred', 'error');
+    }
+  };
 
   // ⭐ Toast Hook
   const { toasts, showToast, removeToast } = useToast();
@@ -98,6 +142,7 @@ export default function GeneratePage() {
       }
 
       setRecipe(data.recipe);
+      setIsSaved(true);
     } catch (error: any) {
       showToast(error.message, 'error');
     } finally {
@@ -410,17 +455,24 @@ export default function GeneratePage() {
                 </div>
                 
                 {/* Actions */}
-                <div className="flex gap-3 pt-4">
-                  <button className="flex-1 bg-zaika-navy text-white font-bold py-4 rounded-2xl hover:bg-gray-800 transition-colors shadow-sm">
-                    Save to Kitchen
-                  </button>
-                  <button 
-                    onClick={() => window.dispatchEvent(new CustomEvent('open-ai-chat'))}
-                    className="flex-1 bg-zaika-surface text-zaika-navy border-2 border-zaika-border font-bold py-4 rounded-2xl hover:bg-gray-50 transition-colors shadow-sm flex items-center justify-center gap-2"
-                  >
-                    <Sparkles size={18} /> Ask AI
-                  </button>
-                </div>
+                 <div className="flex gap-3 pt-4">
+                   <button 
+                     onClick={handleSaveToggle}
+                     className={`flex-1 font-bold py-4 rounded-2xl transition-all shadow-sm flex items-center justify-center gap-2 cursor-pointer ${
+                       isSaved 
+                         ? 'bg-green-50 border-2 border-green-200 text-green-700 hover:bg-green-100' 
+                         : 'bg-zaika-navy text-white hover:bg-gray-800'
+                     }`}
+                   >
+                     {isSaved ? '✓ Saved to Cookbook' : 'Save to Cookbook'}
+                   </button>
+                   <button 
+                     onClick={() => window.dispatchEvent(new CustomEvent('open-ai-chat'))}
+                     className="flex-1 bg-zaika-surface text-zaika-navy border-2 border-zaika-border font-bold py-4 rounded-2xl hover:bg-gray-50 transition-colors shadow-sm flex items-center justify-center gap-2"
+                   >
+                     <Sparkles size={18} /> Ask AI
+                   </button>
+                 </div>
               </div>
             </motion.div>
           )}

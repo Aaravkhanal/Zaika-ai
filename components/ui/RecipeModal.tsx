@@ -480,15 +480,15 @@ export default function RecipeModal({
                         animate={{ opacity: 1, scale: 1, y: 0 }}
                         exit={{ opacity: 0, scale: 0.9, y: 20 }}
                         transition={{ duration: 0.2, ease: "easeOut" }}
-                        className="relative bg-white border-4 border-black shadow-brutal-lg max-w-4xl w-full flex flex-col max-h-[90vh] z-10"
+                        className="relative bg-white border border-zaika-border rounded-3xl shadow-xl max-w-4xl w-full flex flex-col max-h-[90vh] z-10 overflow-hidden"
                     >
 
                         {/* Header */}
-                        <div className="bg-zaika-ai-yellow border-b-4 border-black p-4 md:p-6 shrink-0">
+                        <div className="bg-white border-b border-zaika-border p-6 shrink-0">
                             <div className="flex items-start justify-between gap-4">
                                 <div className="flex-1">
-                                    <h2 className="text-2xl md:text-3xl font-black text-black mb-2 selectable">{recipe.title}</h2>
-                                    <div className="flex flex-wrap gap-4 text-xs md:text-sm font-bold text-black">
+                                    <h2 className="text-2xl md:text-3xl font-black text-zaika-navy mb-2 selectable">{recipe.title}</h2>
+                                    <div className="flex flex-wrap gap-4 text-xs md:text-sm font-semibold text-gray-500">
                                         <span>⏱️ {recipe.time}</span>
                                         <span>🔥 {recipe.macros.calories} cal</span>
                                         {recipe.createdBy && <span>👨‍🍳 By {recipe.createdBy.name}</span>}
@@ -497,7 +497,7 @@ export default function RecipeModal({
 
                                 <button
                                     onClick={onClose}
-                                    className="p-2 bg-black text-white hover:bg-gray-800 transition-colors"
+                                    className="p-2 text-gray-400 hover:text-zaika-navy hover:bg-gray-50 rounded-xl transition-colors cursor-pointer"
                                     aria-label="Close modal"
                                 >
                                     <X size={24} />
@@ -513,54 +513,54 @@ export default function RecipeModal({
                                         {/* NEW: START COOKING BUTTON (Prominent) */}
                                         <button
                                             onClick={() => setIsCookMode(true)}
-                                            className="px-6 py-2 bg-white text-black font-black border-2 border-black hover:bg-black hover:text-zaika-ai-yellow flex items-center gap-2 text-lg shadow-brutal-sm hover:shadow-none transition-all transform hover:translate-x-[2px] hover:translate-y-[2px]"
+                                            className="px-6 py-2.5 bg-zaika-primary text-white font-bold rounded-xl hover:bg-red-600 flex items-center gap-2 text-sm shadow-sm transition-all cursor-pointer"
                                         >
-                                            <Utensils size={22} /> START COOKING
+                                            <Utensils size={18} /> START COOKING
                                         </button>
 
                                         <button
                                             onClick={downloadPDF}
                                             disabled={downloading}
-                                            className="px-4 py-2 bg-black text-white font-bold border-2 border-black hover:bg-gray-800 flex items-center gap-2 disabled:opacity-50"
+                                            className="px-4 py-2.5 bg-white text-zaika-navy font-bold border border-zaika-border rounded-xl hover:bg-gray-50 flex items-center gap-2 text-sm shadow-sm disabled:opacity-50 cursor-pointer"
                                         >
-                                            <Download size={18} /> PDF
+                                            <Download size={16} /> Export PDF
                                         </button>
 
                                         <button
                                             onClick={downloadImage}
                                             disabled={downloading}
-                                            className="px-4 py-2 bg-black text-white font-bold border-2 border-black hover:bg-gray-800 flex items-center gap-2 disabled:opacity-50"
+                                            className="px-4 py-2.5 bg-white text-zaika-navy font-bold border border-zaika-border rounded-xl hover:bg-gray-50 flex items-center gap-2 text-sm shadow-sm disabled:opacity-50 cursor-pointer"
                                         >
-                                            <Download size={18} /> Image
+                                            <Download size={16} /> Export Image
                                         </button>
 
                                         {onAddToShoppingList && (
                                             <button
                                                 onClick={() => onAddToShoppingList(recipe)}
-                                                className="px-4 py-2 bg-blue-500 text-white font-bold border-2 border-black hover:bg-blue-600 flex items-center gap-2"
+                                                className="px-4 py-2.5 bg-blue-50 text-blue-700 font-bold border border-blue-100 rounded-xl hover:bg-blue-100 flex items-center gap-2 text-sm cursor-pointer"
                                             >
-                                                <ListPlus size={18} /> Add to List
+                                                <ListPlus size={16} /> Add to List
                                             </button>
                                         )}
 
                                         {!isOwner && onSaveToCookbook && (
                                             <button
                                                 onClick={() => onSaveToCookbook(recipe)}
-                                                className="px-4 py-2 bg-green-400 text-black font-bold border-2 border-black hover:bg-green-500 flex items-center gap-2"
+                                                className="px-4 py-2.5 bg-green-50 text-green-700 font-bold border border-green-100 rounded-xl hover:bg-green-100 flex items-center gap-2 text-sm cursor-pointer"
                                             >
-                                                <BookmarkPlus size={18} /> Save to Cookbook
+                                                <BookmarkPlus size={16} /> Save to Cookbook
                                             </button>
                                         )}
 
                                         {isOwner && onTogglePublic && (
                                             <button
                                                 onClick={onTogglePublic}
-                                                className={`px-4 py-2 font-bold border-2 border-black flex items-center gap-2 transition-colors ${isPublic
-                                                    ? 'bg-green-400 text-black hover:bg-green-500'
-                                                    : 'bg-gray-200 text-black hover:bg-gray-300'
+                                                className={`px-4 py-2.5 font-bold border rounded-xl flex items-center gap-2 text-sm transition-colors cursor-pointer ${isPublic
+                                                    ? 'bg-orange-50 text-orange-700 border-orange-100 hover:bg-orange-100'
+                                                    : 'bg-gray-50 text-gray-600 border-gray-100 hover:bg-gray-100'
                                                     }`}
                                             >
-                                                <Globe size={18} />
+                                                <Globe size={16} />
                                                 {isPublic ? 'Make Private' : 'Make Public'}
                                             </button>
                                         )}
@@ -568,9 +568,9 @@ export default function RecipeModal({
                                         {isOwner && onDelete && (
                                             <button
                                                 onClick={onDelete}
-                                                className="px-4 py-2 bg-red-500 text-white font-bold border-2 border-black hover:bg-red-600 flex items-center gap-2"
+                                                className="px-4 py-2.5 bg-red-50 text-red-600 border border-red-100 font-bold rounded-xl hover:bg-red-100 flex items-center gap-2 text-sm cursor-pointer"
                                             >
-                                                <Trash2 size={18} />
+                                                <Trash2 size={16} />
                                                 Delete
                                             </button>
                                         )}
@@ -578,30 +578,29 @@ export default function RecipeModal({
                                         {!isOwner && onLike && recipe._id && (
                                             <button
                                                 onClick={() => onLike(recipe._id!)}
-                                                className={`px-4 py-2 font-bold border-2 border-black flex items-center gap-2 transition-all ${isLiked ? 'bg-red-500 text-white hover:bg-red-600' : 'bg-white text-black hover:bg-red-100'
-                                                    }`}
+                                                className={`px-4 py-2.5 font-bold border border-zaika-border rounded-xl flex items-center gap-2 text-sm transition-all cursor-pointer ${isLiked ? 'bg-red-50 text-red-600 border-red-100 hover:bg-red-100' : 'bg-white text-zaika-navy hover:bg-gray-50'}`}
                                                 title={isLiked ? 'Unlike' : 'Like'}
                                             >
-                                                <Heart size={18} className={isLiked ? 'fill-white' : 'fill-none'} />
+                                                <Heart size={16} className={isLiked ? 'fill-red-600' : 'fill-none'} />
                                                 {recipe.likes || 0}
                                             </button>
                                         )}
 
                                         <button
                                             onClick={handleShare}
-                                            className="px-4 py-2 bg-white text-black font-bold border-2 border-black hover:bg-gray-100 flex items-center gap-2"
+                                            className="px-4 py-2.5 bg-white text-zaika-navy border border-zaika-border font-bold rounded-xl hover:bg-gray-50 flex items-center gap-2 text-sm cursor-pointer shadow-sm"
                                         >
-                                            <Share2 size={18} /> Share
+                                            <Share2 size={16} /> Share
                                         </button>
 
                                         <button
                                             onClick={speakInstructions}
-                                            className={`px-4 py-2 font-bold border-2 border-black flex items-center gap-2 transition-colors ${isReading
-                                                ? 'bg-blue-600 text-white'
-                                                : 'bg-white text-blue-600 hover:bg-blue-50'
+                                            className={`px-4 py-2.5 font-bold border rounded-xl flex items-center gap-2 text-sm transition-colors cursor-pointer ${isReading
+                                                ? 'bg-blue-600 border-blue-600 text-white'
+                                                : 'bg-white border-zaika-border text-blue-600 hover:bg-blue-50'
                                                 }`}
                                         >
-                                            <Volume2 size={18} /> {isReading ? 'Stop' : 'Read'}
+                                            <Volume2 size={16} /> {isReading ? 'Stop' : 'Read'}
                                         </button>
                                     </div>
 
@@ -611,9 +610,9 @@ export default function RecipeModal({
                                         {/* NEW: Mobile Prominent Start Cooking Button */}
                                         <button
                                             onClick={() => setIsCookMode(true)}
-                                            className="w-full mb-3 py-3 bg-white text-black font-black border-2 border-black flex items-center justify-center gap-2 shadow-brutal-sm active:shadow-none active:translate-y-1"
+                                            className="w-full mb-3 py-3 bg-zaika-primary text-white font-bold rounded-xl flex items-center justify-center gap-2 shadow-sm hover:bg-red-600 transition-colors cursor-pointer"
                                         >
-                                            <Utensils size={20} /> START COOKING
+                                            <Utensils size={18} /> START COOKING
                                         </button>
 
                                         <div className="flex items-center gap-2 justify-between">
@@ -621,34 +620,34 @@ export default function RecipeModal({
                                                 {!isOwner && onLike && recipe._id && (
                                                     <button
                                                         onClick={() => onLike(recipe._id!)}
-                                                        className={`p-2 font-bold border-2 border-black flex items-center gap-2 transition-all ${isLiked ? 'bg-red-500 text-white' : 'bg-white text-black'}`}
+                                                        className={`p-2.5 font-bold border border-zaika-border rounded-xl flex items-center gap-2 transition-all cursor-pointer ${isLiked ? 'bg-red-50 text-red-600 border-red-100' : 'bg-white text-zaika-navy'}`}
                                                     >
-                                                        <Heart size={20} className={isLiked ? 'fill-white' : 'fill-none'} />
+                                                        <Heart size={18} className={isLiked ? 'fill-red-600 text-red-600' : 'fill-none'} />
                                                         {recipe.likes || 0}
                                                     </button>
                                                 )}
 
                                                 <button
                                                     onClick={handleShare}
-                                                    className="p-2 bg-white text-black font-bold border-2 border-black hover:bg-gray-100"
+                                                    className="p-2.5 bg-white text-zaika-navy border border-zaika-border rounded-xl hover:bg-gray-50 cursor-pointer"
                                                 >
-                                                    <Share2 size={20} />
+                                                    <Share2 size={18} />
                                                 </button>
 
                                                 <button
                                                     onClick={speakInstructions}
-                                                    className={`p-2 font-bold border-2 border-black transition-colors ${isReading ? 'bg-blue-600' : 'bg-white'}`}
+                                                    className={`p-2.5 border rounded-xl transition-colors cursor-pointer ${isReading ? 'bg-blue-600 border-blue-600 text-white' : 'bg-white border-zaika-border text-blue-600'}`}
                                                 >
-                                                    <Volume2 size={20} className={isReading ? 'animate-pulse text-white' : 'text-blue-600'} />
+                                                    <Volume2 size={18} className={isReading ? 'animate-pulse' : ''} />
                                                 </button>
                                             </div>
 
                                             <button
                                                 onClick={() => setShowMobileMenu(!showMobileMenu)}
-                                                className="px-3 py-2 bg-black text-white font-bold border-2 border-black flex items-center gap-1 text-sm"
+                                                className="px-3 py-2 bg-zaika-navy text-white font-bold rounded-xl flex items-center gap-1 text-sm cursor-pointer"
                                             >
-                                                <MoreHorizontal size={18} /> Actions
-                                                {showMobileMenu ? <ChevronUp size={16} /> : <ChevronDown size={16} />}
+                                                <MoreHorizontal size={16} /> Actions
+                                                {showMobileMenu ? <ChevronUp size={14} /> : <ChevronDown size={14} />}
                                             </button>
                                         </div>
 
@@ -658,43 +657,43 @@ export default function RecipeModal({
                                                 <button
                                                     onClick={downloadPDF}
                                                     disabled={downloading}
-                                                    className="p-2 bg-white text-black font-bold border-2 border-black flex items-center justify-center gap-2 text-sm"
+                                                    className="p-2 bg-white text-zaika-navy font-bold border border-zaika-border rounded-xl flex items-center justify-center gap-2 text-sm cursor-pointer"
                                                 >
-                                                    <Download size={16} /> Save PDF
+                                                    <Download size={14} /> Save PDF
                                                 </button>
 
                                                 <button
                                                     onClick={downloadImage}
                                                     disabled={downloading}
-                                                    className="p-2 bg-white text-black font-bold border-2 border-black flex items-center justify-center gap-2 text-sm"
+                                                    className="p-2 bg-white text-zaika-navy font-bold border border-zaika-border rounded-xl flex items-center justify-center gap-2 text-sm cursor-pointer"
                                                 >
-                                                    <Download size={16} /> Save Image
+                                                    <Download size={14} /> Save Image
                                                 </button>
 
                                                 {onAddToShoppingList && (
                                                     <button
                                                         onClick={() => onAddToShoppingList(recipe)}
-                                                        className="p-2 bg-blue-100 text-black font-bold border-2 border-black flex items-center justify-center gap-2 text-sm col-span-2"
+                                                        className="p-2 bg-blue-50 text-blue-700 font-bold border border-blue-100 rounded-xl flex items-center justify-center gap-2 text-sm col-span-2 cursor-pointer"
                                                     >
-                                                        <ListPlus size={16} /> Add Ingredients to List
+                                                        <ListPlus size={14} /> Add Ingredients to List
                                                     </button>
                                                 )}
 
                                                 {!isOwner && onSaveToCookbook && (
                                                     <button
                                                         onClick={() => onSaveToCookbook(recipe)}
-                                                        className="p-2 bg-green-100 text-black font-bold border-2 border-black flex items-center justify-center gap-2 text-sm col-span-2"
+                                                        className="p-2 bg-green-50 text-green-700 font-bold border border-green-100 rounded-xl flex items-center justify-center gap-2 text-sm col-span-2 cursor-pointer"
                                                     >
-                                                        <BookmarkPlus size={16} /> Save to Cookbook
+                                                        <BookmarkPlus size={14} /> Save to Cookbook
                                                     </button>
                                                 )}
 
                                                 {isOwner && onTogglePublic && (
                                                     <button
                                                         onClick={onTogglePublic}
-                                                        className="p-2 bg-gray-100 text-black font-bold border-2 border-black flex items-center justify-center gap-2 text-sm col-span-2"
+                                                        className="p-2 bg-gray-50 text-gray-600 font-bold border border-gray-200 rounded-xl flex items-center justify-center gap-2 text-sm col-span-2 cursor-pointer"
                                                     >
-                                                        <Globe size={16} />
+                                                        <Globe size={14} />
                                                         {isPublic ? 'Make Private' : 'Make Public'}
                                                     </button>
                                                 )}
@@ -702,9 +701,9 @@ export default function RecipeModal({
                                                 {isOwner && onDelete && (
                                                     <button
                                                         onClick={onDelete}
-                                                        className="p-2 bg-red-100 text-red-900 font-bold border-2 border-black flex items-center justify-center gap-2 text-sm col-span-2"
+                                                        className="p-2 bg-red-50 text-red-600 font-bold border border-red-100 rounded-xl flex items-center justify-center gap-2 text-sm col-span-2 cursor-pointer"
                                                     >
-                                                        <Trash2 size={16} /> Delete Recipe
+                                                        <Trash2 size={14} /> Delete Recipe
                                                     </button>
                                                 )}
                                             </div>
@@ -715,13 +714,13 @@ export default function RecipeModal({
                         </div>
 
                         {/* Content */}
-                        <div id="recipe-modal-content" className="p-4 md:p-6 bg-white text-black overflow-y-auto flex-1">
+                        <div id="recipe-modal-content" className="p-6 bg-white text-zaika-navy overflow-y-auto flex-1">
 
                             {/* Ingredients */}
                             <div className="mb-6">
                                 <div className="flex items-center justify-between mb-4">
-                                    <h3 className="text-xl md:text-2xl font-black flex items-center gap-2">
-                                        <ShoppingCart size={24} /> INGREDIENTS
+                                    <h3 className="text-xl md:text-2xl font-black text-zaika-navy flex items-center gap-2">
+                                        <ShoppingCart size={24} className="text-zaika-primary" /> INGREDIENTS
                                     </h3>
                                     <button
                                         onClick={() => {
@@ -730,7 +729,7 @@ export default function RecipeModal({
                                                 .then(() => showToast?.('Ingredients copied to clipboard!', 'success'))
                                                 .catch(() => showToast?.('Failed to copy', 'error'));
                                         }}
-                                        className="text-sm font-bold border-2 border-black px-3 py-1 hover:bg-black hover:text-white transition-colors"
+                                        className="text-sm font-bold border border-zaika-border rounded-xl px-3 py-1.5 hover:bg-gray-50 bg-white transition-colors cursor-pointer shadow-sm"
                                     >
                                         Copy List
                                     </button>
@@ -738,8 +737,8 @@ export default function RecipeModal({
                                 <ul className="space-y-2 selectable">
                                     {recipe.ingredients.map((ing, idx) => (
                                         <li key={idx} className="flex items-start gap-3 text-base md:text-lg">
-                                            <span className="font-mono text-zaika-ai-yellow">▪</span>
-                                            <span>{ing.item}</span>
+                                            <span className="font-mono text-zaika-primary">▪</span>
+                                            <span className="font-medium text-gray-700">{ing.item}</span>
                                         </li>
                                     ))}
                                 </ul>
@@ -747,44 +746,44 @@ export default function RecipeModal({
 
                             {/* Instructions */}
                             <div className="mb-6">
-                                <h3 className="text-xl md:text-2xl font-black mb-4">INSTRUCTIONS</h3>
+                                <h3 className="text-xl md:text-2xl font-black text-zaika-navy mb-4">INSTRUCTIONS</h3>
                                 <ol className="space-y-4 selectable">
                                     {recipe.instructions.map((step, idx) => (
                                         <li key={idx} className="flex gap-4">
-                                            <span className="font-black text-lg md:text-xl text-zaika-ai-yellow min-w-[30px]">{idx + 1}.</span>
-                                            <span className="text-base md:text-lg">{step}</span>
+                                            <span className="font-black text-lg md:text-xl text-zaika-primary min-w-[30px]">{idx + 1}.</span>
+                                            <span className="text-base md:text-lg font-medium text-gray-700 leading-relaxed">{step}</span>
                                         </li>
                                     ))}
                                 </ol>
                             </div>
 
                             {/* Magic Tip */}
-                            <div className="border-4 border-zaika-ai-yellow bg-zaika-ai-yellow bg-opacity-20 p-4 md:p-6 mb-6">
-                                <h3 className="text-lg md:text-xl font-black mb-3 flex items-center gap-2">
-                                    <Sparkles size={20} /> ZAIKA-AI'S MAGIC TIP
+                            <div className="bg-yellow-50 border border-yellow-100 rounded-2xl p-5 mb-6 relative overflow-hidden">
+                                <h3 className="text-lg font-black text-yellow-800 mb-2 flex items-center gap-2">
+                                    <Sparkles size={20} className="text-yellow-600" /> ZAIKA-AI'S MAGIC TIP
                                 </h3>
-                                <p className="text-sm md:text-base selectable">{recipe.tip}</p>
+                                <p className="text-sm md:text-base text-yellow-950 font-medium leading-relaxed selectable">{recipe.tip}</p>
                             </div>
 
                             {/* Macros */}
-                            <div className="border-t-4 border-dashed border-black pt-6">
-                                <h3 className="text-lg md:text-xl font-black mb-4">NUTRITIONAL INFO</h3>
+                            <div className="border-t border-zaika-border pt-6">
+                                <h3 className="text-lg md:text-xl font-black text-zaika-navy mb-4">NUTRITIONAL INFO</h3>
                                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-                                    <div>
-                                        <div className="font-black text-2xl md:text-3xl text-zaika-ai-yellow">{recipe.macros.calories}</div>
-                                        <div className="text-xs md:text-sm font-bold">CALORIES</div>
+                                    <div className="bg-gray-50 rounded-2xl p-4">
+                                        <div className="font-black text-2xl md:text-3xl text-zaika-navy">{recipe.macros.calories}</div>
+                                        <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mt-1">Calories</div>
                                     </div>
-                                    <div>
-                                        <div className="font-black text-2xl md:text-3xl text-zaika-ai-yellow">{recipe.macros.protein}g</div>
-                                        <div className="text-xs md:text-sm font-bold">PROTEIN</div>
+                                    <div className="bg-gray-50 rounded-2xl p-4">
+                                        <div className="font-black text-2xl md:text-3xl text-zaika-navy">{recipe.macros.protein}g</div>
+                                        <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mt-1">Protein</div>
                                     </div>
-                                    <div>
-                                        <div className="font-black text-2xl md:text-3xl text-zaika-ai-yellow">{recipe.macros.carbs}g</div>
-                                        <div className="text-xs md:text-sm font-bold">CARBS</div>
+                                    <div className="bg-gray-50 rounded-2xl p-4">
+                                        <div className="font-black text-2xl md:text-3xl text-zaika-navy">{recipe.macros.carbs}g</div>
+                                        <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mt-1">Carbs</div>
                                     </div>
-                                    <div>
-                                        <div className="font-black text-2xl md:text-3xl text-zaika-ai-yellow">{recipe.macros.fats}g</div>
-                                        <div className="text-xs md:text-sm font-bold">FATS</div>
+                                    <div className="bg-gray-50 rounded-2xl p-4">
+                                        <div className="font-black text-2xl md:text-3xl text-zaika-navy">{recipe.macros.fats}g</div>
+                                        <div className="text-[10px] font-bold text-gray-400 uppercase tracking-wider mt-1">Fats</div>
                                     </div>
                                 </div>
                             </div>

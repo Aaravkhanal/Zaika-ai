@@ -23,6 +23,7 @@ interface Recipe {
   isPublic: boolean;
   likes: number;
   createdAt: string;
+  isSavedFromChat?: boolean;
 }
 
 export default function CookbookPage() {
@@ -39,7 +40,27 @@ export default function CookbookPage() {
     try {
       const res = await fetch('/api/recipes?type=my');
       const data = await res.json();
-      setRecipes(data.recipes || []);
+      const serverRecipes = data.recipes || [];
+
+      let localRecipes: Recipe[] = [];
+      if (typeof window !== 'undefined') {
+        try {
+          const localSaved = localStorage.getItem('saved_ai_recipes');
+          if (localSaved) {
+            localRecipes = JSON.parse(localSaved).map((r: any) => ({
+              ...r,
+              isSavedFromChat: true,
+              isPublic: false,
+              likes: 0,
+              createdAt: r.createdAt || new Date().toISOString()
+            }));
+          }
+        } catch (e) {
+          console.error('Failed to load local recipes', e);
+        }
+      }
+
+      setRecipes([...localRecipes, ...serverRecipes]);
     } catch (error) {
       showToast('Failed to fetch recipes', 'error');
     } finally {
@@ -48,6 +69,27 @@ export default function CookbookPage() {
   };
 
   const deleteRecipe = async (id: string, title: string) => {
+    if (typeof window !== 'undefined') {
+      try {
+        const localSaved = localStorage.getItem('saved_ai_recipes');
+        if (localSaved) {
+          const parsed = JSON.parse(localSaved);
+          const filtered = parsed.filter((r: any) => r._id !== id);
+          if (filtered.length !== parsed.length) {
+            localStorage.setItem('saved_ai_recipes', JSON.stringify(filtered));
+            setRecipes(recipes.filter(r => r._id !== id));
+            if (selectedRecipe?._id === id) {
+              setSelectedRecipe(null);
+            }
+            showToast(`"${title}" deleted successfully`, 'success');
+            return;
+          }
+        }
+      } catch (e) {
+        console.error('Failed to delete local recipe', e);
+      }
+    }
+
     try {
       const res = await fetch(`/api/recipes?id=${id}`, { method: 'DELETE' });
 
@@ -118,11 +160,30 @@ export default function CookbookPage() {
 
   if (loading) {
     return (
-      <div className="flex flex-col items-center justify-center min-h-[50vh] text-center pt-24" suppressHydrationWarning>
-        <div className="w-20 h-20 bg-white rounded-3xl shadow-sm border border-zaika-border flex items-center justify-center mb-6 animate-pulse">
-          <BookOpen size={32} className="text-gray-300" />
+      <div className="max-w-6xl mx-auto pb-24 pt-8 space-y-12" suppressHydrationWarning>
+        {/* Skeleton header */}
+        <div className="pt-8">
+          <div className="h-10 bg-gray-100 rounded-2xl w-48 mb-3 animate-pulse" />
+          <div className="h-5 bg-gray-100 rounded-xl w-72 animate-pulse" />
         </div>
-        <p className="text-xl font-bold text-zaika-navy">Opening your cookbook...</p>
+        {/* Skeleton cards */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {Array.from({ length: 6 }).map((_, i) => (
+            <div key={i} className="bg-white border border-zaika-border rounded-2xl overflow-hidden animate-pulse">
+              <div className="h-36 bg-gradient-to-br from-gray-100 to-gray-50" />
+              <div className="p-5 space-y-3">
+                <div className="h-4 bg-gray-100 rounded w-3/4" />
+                <div className="h-3 bg-gray-100 rounded w-1/2" />
+                <div className="h-3 bg-gray-100 rounded w-2/3" />
+                <div className="grid grid-cols-3 gap-2 pt-2">
+                  <div className="h-8 bg-gray-100 rounded-lg" />
+                  <div className="h-8 bg-gray-100 rounded-lg" />
+                  <div className="h-8 bg-gray-100 rounded-lg" />
+                </div>
+              </div>
+            </div>
+          ))}
+        </div>
       </div>
     );
   }
@@ -144,7 +205,7 @@ export default function CookbookPage() {
         recipe={selectedRecipe}
         isOpen={selectedRecipe !== null}
         onClose={() => setSelectedRecipe(null)}
-        onTogglePublic={selectedRecipe ? () => togglePublic(selectedRecipe._id, selectedRecipe.isPublic) : undefined}
+        onTogglePublic={selectedRecipe && !selectedRecipe.isSavedFromChat ? () => togglePublic(selectedRecipe._id, selectedRecipe.isPublic) : undefined}
         onDelete={selectedRecipe ? () => handleDeleteFromModal(selectedRecipe._id, selectedRecipe.title) : undefined}
         showActions={true}
         showToast={showToast}
@@ -171,16 +232,36 @@ export default function CookbookPage() {
         <motion.div
           initial={{ opacity: 0, scale: 0.98 }}
           animate={{ opacity: 1, scale: 1 }}
-          className="flex flex-col items-center justify-center bg-white/50 border-2 border-dashed border-zaika-border rounded-3xl p-16 text-center min-h-[400px]"
+          className="flex flex-col items-center justify-center py-24 text-center"
         >
-          <div className="w-20 h-20 bg-white rounded-2xl shadow-sm border border-zaika-border flex items-center justify-center mb-6">
-            <Utensils size={32} className="text-gray-300" />
+          {/* Illustrated empty state */}
+          <div className="relative mb-8">
+            <div className="w-28 h-28 bg-gradient-to-br from-red-50 to-orange-50 rounded-3xl flex items-center justify-center border border-red-100 shadow-subtle">
+              <Utensils size={44} className="text-zaika-primary/40" strokeWidth={1.5} />
+            </div>
+            <div className="absolute -top-2 -right-2 w-10 h-10 bg-zaika-accent/20 rounded-full flex items-center justify-center text-xl">
+              ✨
+            </div>
           </div>
-          <h2 className="text-2xl font-black text-zaika-navy mb-2">Your cookbook is empty</h2>
-          <p className="text-gray-500 max-w-sm mb-8">Generate your first magical recipe using Zaika AI to fill up this space.</p>
-          <a href="/generate" className="px-6 py-3 bg-zaika-primary text-white font-bold rounded-xl hover:bg-red-600 transition-colors shadow-sm">
-            Start Cooking
-          </a>
+          <h2 className="text-3xl font-black text-zaika-navy mb-3">Your cookbook is empty</h2>
+          <p className="text-gray-500 max-w-xs mb-2 leading-relaxed">
+            Generate your first recipe with Zaika AI and it will appear here automatically.
+          </p>
+          <p className="text-gray-400 text-sm mb-8">You can also save recipes from the AI chat assistant.</p>
+          <div className="flex items-center gap-3">
+            <a
+              href="/generate"
+              className="px-6 py-3 bg-zaika-primary text-white font-bold rounded-xl hover:bg-red-600 hover:-translate-y-0.5 transition-all shadow-md shadow-zaika-primary/20"
+            >
+              Start Cooking
+            </a>
+            <a
+              href="/discover"
+              className="px-6 py-3 bg-white text-zaika-navy font-bold rounded-xl border border-zaika-border hover:border-gray-300 hover:-translate-y-0.5 transition-all shadow-subtle"
+            >
+              Browse Recipes
+            </a>
+          </div>
         </motion.div>
       ) : (
         <motion.div
@@ -196,7 +277,9 @@ export default function CookbookPage() {
                 variants={item}
                 layout
                 exit={{ opacity: 0, scale: 0.9 }}
-                className="bg-white border border-zaika-border rounded-2xl shadow-subtle hover:shadow-subtle-hover transition-all flex flex-col overflow-hidden group cursor-pointer"
+                whileHover={{ y: -4 }}
+                transition={{ type: 'spring', stiffness: 400, damping: 25 }}
+                className="bg-white border border-zaika-border rounded-2xl shadow-subtle hover:shadow-subtle-hover transition-shadow flex flex-col overflow-hidden group cursor-pointer"
                 onClick={() => setSelectedRecipe(recipe)}
               >
                 {/* Card Header (replaces image if none exists) */}
@@ -264,18 +347,26 @@ export default function CookbookPage() {
 
                   {/* Actions (Stop propagation so we don't open modal twice) */}
                   <div className="flex gap-2" onClick={(e) => e.stopPropagation()}>
-                    <button
-                      onClick={() => togglePublic(recipe._id, recipe.isPublic)}
-                      className={`flex-1 px-3 py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all ${
-                        recipe.isPublic
-                          ? 'bg-green-50 text-green-700 hover:bg-green-100'
-                          : 'bg-gray-50 text-gray-600 hover:bg-gray-100'
-                        }`}
-                      title={recipe.isPublic ? 'Make Private' : 'Make Public'}
-                    >
-                      <Globe size={14} />
-                      {recipe.isPublic ? 'Public' : 'Private'}
-                    </button>
+                    {!recipe.isSavedFromChat && (
+                      <button
+                        onClick={() => togglePublic(recipe._id, recipe.isPublic)}
+                        className={`flex-1 px-3 py-2.5 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-all ${
+                          recipe.isPublic
+                            ? 'bg-green-50 text-green-700 hover:bg-green-100'
+                            : 'bg-gray-50 text-gray-600 hover:bg-gray-100'
+                          }`}
+                        title={recipe.isPublic ? 'Make Private' : 'Make Public'}
+                      >
+                        <Globe size={14} />
+                        {recipe.isPublic ? 'Public' : 'Private'}
+                      </button>
+                    )}
+                    {recipe.isSavedFromChat && (
+                      <div className="flex-1 px-3 py-2.5 rounded-xl bg-gray-50 text-gray-400 font-bold text-xs flex items-center justify-center gap-1 cursor-default select-none">
+                        <Globe size={14} />
+                        <span>Chat Save</span>
+                      </div>
+                    )}
 
                     <button
                       onClick={() => deleteRecipe(recipe._id, recipe.title)}

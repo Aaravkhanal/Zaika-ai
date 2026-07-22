@@ -33,7 +33,6 @@ export const authConfig = {
             // Initial sign in
             if (user) {
                 token.id = user.id;
-                // @ts-ignore
                 token.avatar = user.avatar;
             }
 
@@ -48,7 +47,6 @@ export const authConfig = {
         async session({ session, token }) {
             if (session.user) {
                 session.user.id = token.id as string;
-                // @ts-ignore
                 session.user.avatar = token.avatar as string;
             }
             return session;

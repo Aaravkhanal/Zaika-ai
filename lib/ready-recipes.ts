@@ -39,7 +39,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Stretch the dough, spread the tomato sauce, and tear mozzarella on top.",
       "Bake for 8-10 minutes until the crust is golden and cheese is bubbly. Garnish with fresh basil."
     ],
-    macros: { calories: 600, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 600, protein: 25, carbs: 45, fats: 15 },
     tip: "Use high-moisture mozzarella but dry it slightly with a paper towel before baking.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -61,7 +61,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Crisp the guanciale in a skillet. Whisk egg yolks and Pecorino in a bowl.",
       "Toss the hot pasta with the guanciale, remove from heat, and quickly stir in the egg mixture with a splash of pasta water until creamy."
     ],
-    macros: { calories: 750, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 750, protein: 25, carbs: 45, fats: 15 },
     tip: "Never mix the eggs over direct heat, or you will end up with scrambled eggs!",
     createdBy: { name: 'Zaika AI' }
   },
@@ -83,7 +83,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Grill the steak on high heat until charred, then chop into small pieces.",
       "Warm the tortillas, add the beef, and top generously with onion, cilantro, and a squeeze of lime."
     ],
-    macros: { calories: 450, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 450, protein: 25, carbs: 45, fats: 15 },
     tip: "Double up the corn tortillas so they don't break when loaded with juices.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -105,7 +105,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Fill each tortilla with chicken and a sprinkle of cheese, then roll tightly.",
       "Place in a baking dish, cover with salsa verde and more cheese, and bake at 375°F until bubbly."
     ],
-    macros: { calories: 520, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 520, protein: 25, carbs: 45, fats: 15 },
     tip: "Frying the tortillas for just 5 seconds per side prevents soggy enchiladas.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -127,7 +127,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Spread a thin layer of sushi rice evenly over the nori, leaving a small border at the top.",
       "Place the tuna mixture in a line across the rice and roll tightly using a bamboo mat. Slice into 8 pieces."
     ],
-    macros: { calories: 320, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 320, protein: 25, carbs: 45, fats: 15 },
     tip: "Dip your hands in water before handling sushi rice to prevent it from sticking to your fingers.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -149,7 +149,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Mix soy sauce, mirin, sake, and sugar to create the teriyaki glaze.",
       "Pour the glaze over the chicken, simmering until the sauce thickens and coats the meat completely."
     ],
-    macros: { calories: 480, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 480, protein: 25, carbs: 45, fats: 15 },
     tip: "Using chicken thighs instead of breasts ensures the meat stays juicy and absorbs the glaze perfectly.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -171,7 +171,7 @@ export const readyRecipes: StaticRecipe[] = [
       "In a large pan, sauté ginger, garlic, and spices, then add tomato puree and simmer for 15 minutes.",
       "Stir in the heavy cream and the grilled chicken, simmering for another 5 minutes until rich and thick."
     ],
-    macros: { calories: 550, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 550, protein: 25, carbs: 45, fats: 15 },
     tip: "Charring the chicken before adding it to the curry mimics the authentic tandoor oven flavor.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -193,7 +193,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Sauté cumin, onions, tomatoes, and spices until the oil separates.",
       "Add the pureed spinach and simmer gently. Fold in the paneer and finish with kasuri methi."
     ],
-    macros: { calories: 420, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 420, protein: 25, carbs: 45, fats: 15 },
     tip: "Do not overcook the spinach or it will lose its vibrant green color and turn bitter.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -215,7 +215,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Add the softened rice noodles and the sauce (tamarind, fish sauce, sugar).",
       "Toss everything rapidly over high heat until the noodles absorb the sauce. Garnish with peanuts and bean sprouts."
     ],
-    macros: { calories: 480, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 480, protein: 25, carbs: 45, fats: 15 },
     tip: "The secret to authentic Pad Thai is balancing sour (tamarind), salty (fish sauce), and sweet (palm sugar).",
     createdBy: { name: 'Zaika AI' }
   },
@@ -237,7 +237,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Add the chicken and cook until opaque, then pour in the rest of the coconut milk.",
       "Simmer with bamboo shoots, fish sauce, and sugar. Stir in Thai basil right before serving."
     ],
-    macros: { calories: 520, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 520, protein: 25, carbs: 45, fats: 15 },
     tip: "Frying the curry paste first releases the essential oils and deepens the flavor immensely.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -259,7 +259,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Deglaze the pot with red wine, return the meat, and add the broth and bouquet garni.",
       "Simmer on low heat for 2.5 hours until the beef is incredibly tender, adding mushrooms and pearl onions at the end."
     ],
-    macros: { calories: 680, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 680, protein: 25, carbs: 45, fats: 15 },
     tip: "Use a wine you would actually enjoy drinking; it forms the base of the entire dish's flavor profile.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -281,7 +281,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Sauté the onions, garlic, and bell peppers in olive oil until soft.",
       "Layer or stir in the eggplant, zucchini, and tomatoes, simmering gently until tender but not mushy."
     ],
-    macros: { calories: 220, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 220, protein: 25, carbs: 45, fats: 15 },
     tip: "Sautéing the vegetables separately before combining them prevents them from turning into a watery stew.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -303,7 +303,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Flash fry the dried chilies and Sichuan peppercorns in a hot wok to flavor the oil.",
       "Add the chicken, stir-fry until cooked, then toss with the sauce and peanuts until glossy."
     ],
-    macros: { calories: 460, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 460, protein: 25, carbs: 45, fats: 15 },
     tip: "The signature numbing-spicy flavor comes entirely from blooming the Sichuan peppercorns in hot oil.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -325,7 +325,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Mince the shrimp and bamboo shoots, seasoning with sesame oil and pepper.",
       "Fold the filling into the wrappers with multiple pleats, and steam for 6-8 minutes."
     ],
-    macros: { calories: 380, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 380, protein: 25, carbs: 45, fats: 15 },
     tip: "The wrappers must be rolled out while the dough is still warm to prevent cracking.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -347,7 +347,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Cook the ground meat with tomatoes, cinnamon, and garlic until thick.",
       "Layer the potatoes, eggplant, and meat sauce in a baking dish, top with a thick layer of béchamel, and bake until golden brown."
     ],
-    macros: { calories: 580, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 580, protein: 25, carbs: 45, fats: 15 },
     tip: "Let the Moussaka rest for at least 20 minutes before slicing so the layers hold together.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -369,7 +369,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Thread the meat onto skewers and grill over high heat until charred and cooked through.",
       "Serve inside a warm pita with fresh tomatoes, onions, and a generous dollop of tzatziki."
     ],
-    macros: { calories: 420, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 420, protein: 25, carbs: 45, fats: 15 },
     tip: "Don't skimp on the oregano—it's the defining flavor of authentic Greek street food.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -391,7 +391,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Stir in the Bomba rice and saffron, then pour in the hot broth. Do not stir from this point on.",
       "Arrange the seafood on top and cook until the liquid is absorbed and a crust (socarrat) forms on the bottom."
     ],
-    macros: { calories: 620, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 620, protein: 25, carbs: 45, fats: 15 },
     tip: "The 'socarrat' (crispy bottom layer of rice) is the hallmark of a perfect paella. Listen for the crackle!",
     createdBy: { name: 'Zaika AI' }
   },
@@ -413,7 +413,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Prepare the Brava sauce by cooking tomato paste, smoked paprika, and a splash of vinegar.",
       "Drizzle the hot potatoes with both the spicy Brava sauce and the creamy garlic Aioli."
     ],
-    macros: { calories: 380, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 380, protein: 25, carbs: 45, fats: 15 },
     tip: "Boil the potatoes for 5 minutes before frying them to guarantee a fluffy interior.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -435,7 +435,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Add the tahini, lemon juice, garlic, and a splash of ice water, blending until incredibly creamy.",
       "Spread onto a plate, create a well in the center, and flood with high-quality olive oil."
     ],
-    macros: { calories: 320, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 320, protein: 25, carbs: 45, fats: 15 },
     tip: "Ice water is the secret ingredient that whips the tahini into a light, fluffy consistency.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -457,7 +457,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Form the mixture into small balls or patties.",
       "Deep fry in hot oil until deeply browned and crispy on the outside, and bright green inside."
     ],
-    macros: { calories: 480, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 480, protein: 25, carbs: 45, fats: 15 },
     tip: "Using canned chickpeas will result in mushy falafel that falls apart in the fryer. Always use soaked, dried chickpeas.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -479,7 +479,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Heat a stone bowl (dolsot) with sesame oil, add the cooked rice, and arrange the vegetables and beef on top.",
       "Crack a raw egg in the center and serve sizzling hot with a side of Gochujang."
     ],
-    macros: { calories: 520, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 520, protein: 25, carbs: 45, fats: 15 },
     tip: "Press the rice firmly against the hot stone bowl to create the coveted crispy rice crust (nurungji).",
     createdBy: { name: 'Zaika AI' }
   },
@@ -501,7 +501,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Double fry the chicken at 375°F (190°C) for ultimate, shatter-proof crispiness.",
       "Toss the hot chicken in a sticky, sweet, and spicy glaze made of gochujang, garlic, and syrup."
     ],
-    macros: { calories: 750, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 750, protein: 25, carbs: 45, fats: 15 },
     tip: "The double-fry method is non-negotiable for authentic, glass-like crunchy Korean fried chicken.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -523,7 +523,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Strain the broth to ensure it is crystal clear and season with fish sauce and rock sugar.",
       "Place cooked noodles and raw beef slices in a bowl, and pour the boiling broth over to instantly cook the beef."
     ],
-    macros: { calories: 420, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 420, protein: 25, carbs: 45, fats: 15 },
     tip: "Never boil the broth vigorously; a gentle simmer keeps the broth clear instead of cloudy.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -545,7 +545,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Layer the meats generously.",
       "Top with the sweet and sour pickled carrots/daikon, cucumber spears, cilantro, and jalapeños."
     ],
-    macros: { calories: 480, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 480, protein: 25, carbs: 45, fats: 15 },
     tip: "The contrast of the warm, crusty bread with the cold, crisp pickled vegetables is the essence of Banh Mi.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -567,7 +567,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Traditionally cooked on a vertical spit, but at home, sear the thin slices quickly in a very hot cast-iron skillet.",
       "Serve wrapped in a flatbread with fresh tomatoes, parsley, and onions tossed with tangy sumac."
     ],
-    macros: { calories: 580, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 580, protein: 25, carbs: 45, fats: 15 },
     tip: "The yogurt marinade enzymes break down the meat, ensuring it stays juicy even when seared hard.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -588,7 +588,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Add a thick layer of crushed pistachios in the middle, then top with more buttered phyllo layers. Cut into diamonds.",
       "Bake until golden, then immediately pour the cooled lemon-sugar syrup over the hot baklava so it sizzles."
     ],
-    macros: { calories: 420, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 420, protein: 25, carbs: 45, fats: 15 },
     tip: "Hot baklava needs cold syrup, or cold baklava needs hot syrup. If both are hot, it turns mushy!",
     createdBy: { name: 'Zaika AI' }
   },
@@ -610,7 +610,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Add the chicken, preserved lemon rinds, and a little water. Cover and simmer slowly for 45 minutes.",
       "Add the olives in the last 10 minutes. Serve hot with crusty bread to soak up the sauce."
     ],
-    macros: { calories: 520, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 520, protein: 25, carbs: 45, fats: 15 },
     tip: "Only use the rind of the preserved lemon; the pulp is too salty and overpowering.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -632,7 +632,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Pour boiling broth over the couscous, cover tightly, and let it sit undisturbed for 5-10 minutes.",
       "Fluff vigorously with a fork, separating the grains, and stir in a knob of butter."
     ],
-    macros: { calories: 380, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 380, protein: 25, carbs: 45, fats: 15 },
     tip: "Never stir couscous with a spoon; a fork ensures the grains remain light and fluffy.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -654,7 +654,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Simmer the beans with the various smoked meats and bay leaves for over 2 hours until the meat falls apart and the beans are creamy.",
       "Sauté garlic and onions, mash a few beans into it to thicken, and stir it back into the stew. Serve with rice and farofa."
     ],
-    macros: { calories: 720, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 720, protein: 25, carbs: 45, fats: 15 },
     tip: "Feijoada tastes exponentially better the next day after the flavors have melded in the fridge.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -676,7 +676,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Once slightly cooled, knead in the eggs one by one, then fold in the grated cheese.",
       "Roll into small balls and bake at 400°F (200°C) until golden and puffed up."
     ],
-    macros: { calories: 340, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 340, protein: 25, carbs: 45, fats: 15 },
     tip: "The scalding step is crucial—it gelatinizes the tapioca flour, giving the bread its signature chewy interior.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -698,7 +698,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Add the niter kibbeh and a generous amount of Berbere spice, cooking until fragrant.",
       "Add the chicken and simmer until tender. Score hard-boiled eggs and add them in the last 15 minutes to soak up the sauce."
     ],
-    macros: { calories: 560, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 560, protein: 25, carbs: 45, fats: 15 },
     tip: "The foundation of Doro Wat is cooking the onions without oil for a long time to sweeten and thicken the stew.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -718,7 +718,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Thin the batter with hot water just before cooking.",
       "Pour the batter in a spiral onto a hot, dry, non-stick pan (mitad), cover, and cook until the surface is porous and spongy. Do not flip."
     ],
-    macros: { calories: 320, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 320, protein: 25, carbs: 45, fats: 15 },
     tip: "The hallmark of good injera is the 'eyes' (the spongy holes) that form on top, perfect for soaking up stews.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -740,7 +740,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Blend a little fish, celery, garlic, ginger, and lime juice to create the 'Leche de Tigre' marinade.",
       "Toss the fish with the Leche de Tigre, sliced onions, and chili. Serve immediately with sweet potato and corn."
     ],
-    macros: { calories: 280, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 280, protein: 25, carbs: 45, fats: 15 },
     tip: "Do not over-marinate! The fish should only sit in the lime juice for 3 to 5 minutes so it stays tender, not rubbery.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -762,7 +762,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Stir-fry the thick wedges of onion and tomato, adding the Aji Amarillo, soy sauce, and vinegar to create a savory gravy.",
       "Toss the beef and crispy French fries directly into the wok so they absorb the sauce. Serve with rice."
     ],
-    macros: { calories: 550, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 550, protein: 25, carbs: 45, fats: 15 },
     tip: "The fusion of Chinese stir-fry techniques with Peruvian ingredients requires extreme heat for that signature smoky 'wok hei' flavor.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -784,7 +784,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Rub the paste aggressively under the skin and all over the chicken, marinating for at least 12 hours.",
       "Grill slowly over pimento wood (or indirect heat with smoke) until the skin is blackened, charred, and incredibly flavorful."
     ],
-    macros: { calories: 520, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 520, protein: 25, carbs: 45, fats: 15 },
     tip: "Allspice and Scotch bonnet peppers are the non-negotiable soul of authentic jerk seasoning.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -806,7 +806,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Cook the ground beef with scallions, thyme, and Scotch bonnet, thickening it slightly with breadcrumbs.",
       "Fold the filling into the pastry circles, crimp the edges, and bake until golden and flaky."
     ],
-    macros: { calories: 410, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 410, protein: 25, carbs: 45, fats: 15 },
     tip: "Beef suet is the traditional fat used in the pastry, giving it a unique texture and flavor that butter alone can't achieve.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -828,7 +828,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Sear on a smoking hot cast-iron skillet, flipping only once when a crust forms.",
       "Place a slice of American cheese on top during the last minute of cooking, cover to melt, and assemble on a toasted bun."
     ],
-    macros: { calories: 680, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 680, protein: 25, carbs: 45, fats: 15 },
     tip: "Don't salt the beef before forming the patties; salt only the exterior right before searing to prevent a sausage-like texture.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -849,7 +849,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Smoke or slow-roast at 225°F for 3 hours, spritzing with vinegar every 45 minutes to retain moisture.",
       "Brush with BBQ sauce during the final 30 minutes of cooking until it becomes sticky and caramelized."
     ],
-    macros: { calories: 850, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 850, protein: 25, carbs: 45, fats: 15 },
     tip: "Ribs are done when the meat pulls back from the bones by about half an inch, not when they 'fall off the bone' (which means they are overcooked!).",
     createdBy: { name: 'Zaika AI' }
   },
@@ -871,7 +871,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Place a spoonful of filling into the center of a wrapper and pleat the edges in a circular motion to seal.",
       "Steam for 10-12 minutes until the wrappers are translucent and serve immediately with spicy Achar."
     ],
-    macros: { calories: 380, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 380, protein: 25, carbs: 45, fats: 15 },
     tip: "A good momo is exceptionally juicy; adding a tiny bit of water or fat to the minced meat mixture ensures it stays moist.",
     createdBy: { name: 'Zaika AI' }
   },
@@ -893,7 +893,7 @@ export const readyRecipes: StaticRecipe[] = [
       "Stir-fry the vegetables with spices until tender.",
       "Serve the rice in the center of the plate, pour the hot dal over it, and place the vegetable curry on the side."
     ],
-    macros: { calories: 620, protein: Math.floor(Math.random()*30)+15, carbs: Math.floor(Math.random()*50)+20, fats: Math.floor(Math.random()*20)+10 },
+    macros: { calories: 620, protein: 25, carbs: 45, fats: 15 },
     tip: "Dal Bhat is meant to be eaten with your hands! Mixing the textures with your fingers enhances the experience.",
     createdBy: { name: 'Zaika AI' }
   },

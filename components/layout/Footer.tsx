@@ -1,129 +1,122 @@
 import Link from 'next/link';
-import {
-  Heart,
-  Github,
-  Linkedin,
-  Mail,
-  Code,
-  Utensils,
-  Brain
-} from 'lucide-react';
+import { Heart, Utensils, ArrowUpRight } from 'lucide-react';
+
+const footerLinks = {
+  product: [
+    { label: 'Cook with AI', href: '/generate' },
+    { label: 'Discover Dishes', href: '/discover' },
+    { label: 'My Cookbook', href: '/cookbook' },
+    { label: 'Meal Planner', href: '/batch' },
+    { label: 'Shopping List', href: '/shopping-list' },
+  ],
+  legal: [
+    { label: 'Privacy Policy', href: '/privacy' },
+    { label: 'Terms of Service', href: '/terms' },
+    { label: 'Cookie Policy', href: '/cookies' },
+    { label: 'Our Story', href: '/about' },
+  ],
+};
 
 export default function Footer() {
   return (
-    <footer className="border-t-4 border-zaika-ai-yellow bg-black text-white pt-16 pb-32 md:pb-8" suppressHydrationWarning>
-      <div className="max-w-7xl mx-auto px-6">
+    <footer className="bg-zaika-navy text-white border-t border-white/10" suppressHydrationWarning>
+      <div className="max-w-7xl mx-auto px-6 md:px-10">
 
-        <div className="grid md:grid-cols-4 gap-12 mb-12">
-          {/* Brand Narrative */}
-          <div className="md:col-span-2">
-            <div className="flex items-center gap-2 mb-6">
-              <Utensils size={32} className="text-zaika-ai-yellow transform -rotate-12" />
-              <span className="text-3xl font-black tracking-tighter text-zaika-ai-white">ZAIKA-AI</span>
+        {/* Main grid */}
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-12 py-16 md:py-20">
+
+          {/* Brand Column */}
+          <div className="md:col-span-5">
+            <div className="flex items-center gap-2.5 mb-6">
+              <div className="w-9 h-9 bg-zaika-primary rounded-xl flex items-center justify-center shadow-md shadow-zaika-primary/30">
+                <Utensils size={18} className="text-white" />
+              </div>
+              <span className="text-xl font-black tracking-tight text-white">Zaika AI</span>
             </div>
 
-            <p className="text-gray-400 max-w-md leading-relaxed mb-6">
-              The soul of a mother's intuition, digitized. We help you look at a handful of random scraps and see a table full of love instead of a bin full of waste.
-              <br /><br />
-              <span className="text-zaika-ai-yellow font-bold">Don't just cook. Perform Alchemy.</span>
+            <p className="text-gray-400 leading-relaxed max-w-sm text-sm mb-8">
+              The soul of a mother's intuition, digitized. We help you look at a handful 
+              of random scraps and see a table full of love instead of a bin full of waste.
             </p>
 
-            <div className="flex items-center gap-2 text-sm">
-              <span className="text-gray-500">Crafted with</span>
-              <Heart size={16} className="text-red-500 fill-red-500 animate-pulse" />
-              <span className="text-gray-500">by</span>
-              <span className="font-bold text-white border-b-2 border-zaika-ai-yellow"><a href='https://profession-folio.vercel.app/' target='_blank'>[Your Name]</a></span>
-            </div>
+            <p className="text-zaika-accent text-sm font-bold italic">
+              Don't just cook. Perform Alchemy.
+            </p>
           </div>
 
-          {/* The Laboratory (Quick Links) */}
-          <div>
-            <h3 className="font-black text-xl mb-6 text-zaika-ai-yellow flex items-center gap-2">
-              QUICK LINKS
-            </h3>
+          {/* Spacer */}
+          <div className="hidden md:block md:col-span-1" />
+
+          {/* Product Links */}
+          <div className="md:col-span-3">
+            <h4 className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-5">
+              Product
+            </h4>
             <ul className="space-y-3">
-              <li>
-                <Link href="/dashboard" className="text-gray-400 hover:text-white hover:pl-2 transition-all font-bold inline-block">
-                  Generate Magic
-                </Link>
-              </li>
-              <li>
-                <Link href="/cookbook" className="text-gray-400 hover:text-white hover:pl-2 transition-all font-bold inline-block">
-                  My Cookbook
-                </Link>
-              </li>
-              <li>
-                <Link href="/shopping-list" className="text-gray-400 hover:text-white hover:pl-2 transition-all font-bold inline-block">
-                  Shopping List
-                </Link>
-              </li>
-              <li>
-                <Link href="/discover" className="text-gray-400 hover:text-white hover:pl-2 transition-all font-bold inline-block">
-                  Discover
-                </Link>
-              </li>
+              {footerLinks.product.map(({ label, href }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="text-gray-400 hover:text-white text-sm font-medium transition-colors duration-200 flex items-center gap-1 group"
+                  >
+                    {label}
+                    <ArrowUpRight
+                      size={12}
+                      className="opacity-0 group-hover:opacity-100 -translate-y-0.5 translate-x-0.5 transition-all duration-200"
+                    />
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
 
-          {/* Legal / Boring Stuff */}
-          <div>
-            <h3 className="font-black text-xl mb-6 text-zaika-ai-yellow">LEGAL</h3>
+          {/* Legal Links */}
+          <div className="md:col-span-3">
+            <h4 className="text-xs font-bold text-gray-500 uppercase tracking-widest mb-5">
+              Legal
+            </h4>
             <ul className="space-y-3">
-              <li><Link href="/privacy" className="text-gray-400 hover:text-white font-bold">Privacy Policy</Link></li>
-              <li><Link href="/terms" className="text-gray-400 hover:text-white font-bold">Terms of Service</Link></li>
-              <li><Link href="/cookies" className="text-gray-400 hover:text-white font-bold">Cookie Policy</Link></li>
-              <li><Link href="/about" className="text-gray-400 hover:text-white font-bold">The Story</Link></li>
+              {footerLinks.legal.map(({ label, href }) => (
+                <li key={href}>
+                  <Link
+                    href={href}
+                    className="text-gray-400 hover:text-white text-sm font-medium transition-colors duration-200 flex items-center gap-1 group"
+                  >
+                    {label}
+                    <ArrowUpRight
+                      size={12}
+                      className="opacity-0 group-hover:opacity-100 -translate-y-0.5 translate-x-0.5 transition-all duration-200"
+                    />
+                  </Link>
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
-        {/* Bottom Bar */}
-        <div className="border-t-2 border-dashed border-gray-800 pt-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
+        {/* Bottom bar */}
+        <div className="border-t border-white/10 py-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <p className="text-gray-500 text-sm">
+            &copy; {new Date().getFullYear()} Zaika AI. All rights reserved.
+          </p>
 
-            {/* Copyright */}
-            <div className="text-center md:text-left">
-              <p className="text-gray-500 text-sm">
-                &copy; {new Date().getFullYear()} Zaika-ai. All rights reserved.
-              </p>
-              <p className="text-gray-600 text-xs mt-1">
-                Made in India. Zero Waste. 100% Flavor.
-              </p>
-            </div>
-
-            {/* Social Icons */}
-            <div className="flex gap-4">
-              <a
-                href="https://github.com/[Your GitHub Username]"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 bg-zinc-900 border-2 border-zinc-800 text-white hover:bg-zaika-ai-yellow hover:text-black hover:border-black hover:-translate-y-1 transition-all"
-                title="GitHub"
-              >
-                <Github size={20} />
-              </a>
-
-              <a
-                href="https://www.linkedin.com/in/[Your Name]-916864257/"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="p-3 bg-zinc-900 border-2 border-zinc-800 text-white hover:bg-blue-600 hover:text-white hover:border-black hover:-translate-y-1 transition-all"
-                title="LinkedIn"
-              >
-                <Linkedin size={20} />
-              </a>
-
-              <a
-                href="mailto:[Your Email]"
-                className="p-3 bg-zinc-900 border-2 border-zinc-800 text-white hover:bg-red-500 hover:text-white hover:border-black hover:-translate-y-1 transition-all"
-                title="Email"
-              >
-                <Mail size={20} />
-              </a>
-            </div>
+          <div className="flex items-center gap-1.5 text-sm text-gray-500">
+            <span>Crafted with</span>
+            <Heart size={13} className="text-red-400 fill-red-400 animate-pulse" />
+            <span>by</span>
+            <a
+              href="https://profession-folio.vercel.app/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-gray-300 font-semibold hover:text-white transition-colors duration-200"
+            >
+              Aarav Khanal
+            </a>
           </div>
 
-
+          <p className="text-gray-600 text-xs">
+            Made in India &middot; Zero Waste &middot; 100% Flavor
+          </p>
         </div>
 
       </div>
