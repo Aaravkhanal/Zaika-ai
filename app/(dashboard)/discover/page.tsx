@@ -47,7 +47,7 @@ export default function DiscoverPage() {
       groups[cat] = allRecipes.filter(r => r.category === cat);
     });
     return groups;
-  }, [categories]);
+  }, [categories, allRecipes]);
 
   // Animation variants
   const containerVars = {
